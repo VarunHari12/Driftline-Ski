@@ -1,20 +1,38 @@
-# Driftline
+# Driftline · Offline 3D maps for freeride skiers and snowboarders
 
-An offline ski and snowboard tracker for iPhone and Android, built around freeride terrain. Explore the mountain in 3D, record a day with your phone locked, then replay a descent from above or from a rider’s point of view. No Driftline account or hosted app server. Built around Mt. Baker but supports most major North American ski resorts.
+I built Driftline for my home mountain, **Mt. Baker, Washington**. I wanted a map that could answer the questions I had on the chair: Where’s that cliff band locals call Gunsight? Which side of the ridge did I ski on my last lap through the trees?
 
-**1.20.1 · Source beta** — [Install](INSTALL.md) · [Add a mountain](ADD_A_MOUNTAIN.md) · [Report or fix a map issue](CONTRIBUTING.md) · [Privacy](PRIVACY.md)
+Driftline is a free, open-source fork of [Fall Line](https://github.com/madmax755/fall-line) for **iPhone and Android**. Look up local names and unofficial lines, tilt the mountain to see how the pitch changes, then replay your own GPS track in 3D. Maps and recording work offline without an account or a server.
+
+**721 US and Canadian ski area entries** · [Install the beta](INSTALL.md) · [Correct a map](https://github.com/VarunHari12/Driftline-Ski/issues/new?template=map.md) · [Add your mountain](ADD_A_MOUNTAIN.md) · [Privacy](PRIVACY.md)
 
 <p align="center">
-  <img src="docs/images/baker.jpg" width="30%" alt="Mt. Baker in 3D with Chair 1, The Chute and nearby unofficial terrain">
-  <img src="docs/images/replay.jpg" width="30%" alt="A recorded-line replay with an arrow, playback controls and speed">
-  <img src="docs/images/crew.jpg" width="30%" alt="Nearby Friends pins showing a recent position, an older position and the meeting place">
+  <img src="docs/images/gunsight.jpg" width="30%" alt="Mt. Baker: Gunsight marked as an approximate unofficial area near Chair 1, with alternate local names">
+  <img src="docs/images/slope.jpg" width="31.5%" alt="Slope angle overlay around The Canyon at Baker, with unofficial labels and an access reminder">
+  <img src="docs/images/replay.jpg" width="30%" alt="A GPS replay in 3D with a heading arrow, playback controls and speed">
 </p>
 
-*Mt. Baker, replay and a meetup. App and browser captures from the 1.16–1.20 series with simulated rider and friend data. [Map credits](assets/baker/NOTICE.md): Data from OpenSkiData / OpenSkiMap.org, © OpenStreetMap contributors ([ODbL](https://www.openstreetmap.org/copyright)), Skimap.org, Who's On First, © Mapterhorn. Overture Maps Foundation, USGS, USDA-FSA NAIP, Mapzen. © ESA WorldCover project 2021 / Contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium.*
+*Gunsight near Chair 1 · Slope angle at The Canyon · 3D replay. App and browser captures from the 1.14–1.20 series with simulated rider data.*
+
+*[Map credits](assets/baker/NOTICE.md): Data from OpenSkiData / OpenSkiMap.org, © OpenStreetMap contributors ([ODbL](https://www.openstreetmap.org/copyright)), Skimap.org, Who's On First, © Mapterhorn. Overture Maps Foundation, USGS, USDA-FSA NAIP, Mapzen. © ESA WorldCover project 2021 / Contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium.*
+
+## Explore Mt. Baker in 3D
+
+1. **Look up a local name.** Open Mt. Baker in 3D, tap the mountain name and search for **Gunsight**. The ring marks a general area, not a drop-in. Try **Pan Face** to see a named face rather than a guessed path down it. Use **Unofficial**, **Local** and **Community** to separate local names and community traces from graded runs.
+2. **Read the terrain.** Pinch to zoom, twist to rotate and slide two fingers together to tilt. In **Layers**, switch between **Topo** for 10 m contours, **Slope** for estimated pitch and **Aspect** for the direction a face points. Move the crosshair across a roll to see how quickly the angle changes.
+3. **See what you rode.** Record with your phone locked. Bring a saved day back onto the map with **Mine**, or open **History → day → Replay in 3D** to follow a run from above or from a rider’s point of view.
+
+> **A local name is not a route recommendation.** Unofficial lines can cross cliffs, closures or unpatrolled terrain. The map does not verify entrances, boundaries, snow stability or what’s open. Follow posted signs and patrol instructions, and check the current avalanche forecast separately.
+
+## Beyond Baker
+
+**Map → Resorts** includes **495 US and 226 Canadian entries**, from Crystal Mountain and Jackson Hole to Whistler Blackcomb and Revelstoke. Baker has the most local detail, including LiDAR coverage on parts of the mountain. Other areas vary. The community layer includes **318 line traces and 42 area outlines across 94 maps**. Six directory entries have no mapped downhill runs. [How the maps were built](ATLAS.md) · [Baker in 3D](docs/images/baker.jpg)
+
+**Know your mountain?** If a name is off, a line belongs on the other side of a ridge, or a road shows up as a run, [open a map issue](https://github.com/VarunHari12/Driftline-Ski/issues/new?template=map.md) with a public source. No coding needed. Forks and pull requests are welcome.
 
 ## Get it on your phone
 
-Pick a route below. The ZIP under **Code → Download ZIP** contains source code, not an installable iPhone or Android app. No App Store or Play listing is required. For the GitHub build routes, fork the repo and run a manual workflow in your own fork. Never put personal signing keys in GitHub.
+**1.20.1 · Source beta.** Pick a route below. The ZIP under **Code → Download ZIP** contains source code, not an installable iPhone or Android app. No App Store or Play listing is required. For the GitHub build routes, fork the repo and run a manual workflow in your own fork. Never put personal signing keys in GitHub.
 
 | Device | Start here | What you need |
 | --- | --- | --- |
@@ -26,17 +44,16 @@ Pick a route below. The ZIP under **Code → Download ZIP** contains source code
 
 Windows, macOS and Linux are build hosts, not app targets. There is no browser tracker, Wear OS app, standalone Watch recorder or Windows-only Watch install in this project.
 
-## What to try
+## Tracking and meetups
 
-- **Map → Resorts** searches 721 bundled entries: 495 US and 226 Canadian. Pinch to zoom, twist to rotate, slide two fingers together to tilt. Tap a run or lift. Look under Layers for slope angle, contours, aspect and local names. Coverage varies: six entries have no downhill centerlines. Baker has extra, partial LiDAR coverage; not every hill has that detail.
 - **Track** records GPS fixes and separates runs, lifts and stops. **History** shows runs and lets you replay, mark moments and export. Customize the rider, snowboard or marker. Video export and direct camera Wi‑Fi depend on hardware and codecs. Raw 360° stitching is not supported.
-- **Friends** exchanges opt-in positions, statuses and meetup pins directly on a shared local network. No internet is necessary, but GPS alone cannot send a location. Away from that network, only a fresh in-person check-in can update a pin. See [Nearby setup](NEARBY.md).
+- **Friends** exchanges opt-in positions, statuses and meetup pins directly on a shared local network. No internet is necessary, but GPS alone cannot send a location. Away from that network, only a fresh in-person check-in can update a pin. See [Nearby setup](NEARBY.md) · [Meetup screenshot](docs/images/crew.jpg).
 
-**Limits:** this edition does not fetch weather, avalanche bulletins, openings, new map layers or cloud backups. Mapped lines, textures, gate labels, angle estimates and community boundaries do not establish access or safe travel. Follow signs, closures and patrol. Test a short locked-screen session before relying on recording. [Test coverage](docs/TESTING.md)
+**Limits:** this edition does not fetch weather, avalanche bulletins, openings, new map layers or cloud backups. Test a short locked-screen session before relying on recording. [Test coverage](docs/TESTING.md)
 
 ## Contribute
 
-Small fixes are welcome, especially mismatched lift names, a bad trail connection, or a reproducible phone issue. Start with [Contributing](CONTRIBUTING.md). For a new ski area or a substantial map edit, use the [mountain workflow](ADD_A_MOUNTAIN.md). Please keep actual GPS tracks and group invitations out of issues and pull requests.
+For code fixes and phone bug reports, start with [Contributing](CONTRIBUTING.md). For a new ski area or a substantial map edit, use the [mountain workflow](ADD_A_MOUNTAIN.md). Please keep actual GPS tracks and group invitations out of issues and pull requests.
 
 ```sh
 flutter pub get
@@ -48,6 +65,6 @@ Use Flutter 3.50.4 stable. The local database, Flutter app, platform bridges, ma
 
 ## License and origins
 
-Driftline is an independent modification of [Fall Line](https://github.com/madmax755/fall-line) by Max Kendall and contributors, not an official release by that project or any resort. **Modified December 25–28, 2026 by Driftline contributors.** [Changes and original notice](UPSTREAM.md).
+Driftline is an independent modification of [Fall Line](https://github.com/madmax755/fall-line) by Max Kendall and contributors, not an official release by that project or any resort. This ski project is unaffiliated with Driftline Analytics. **Modified December 25–28, 2026 by Driftline contributors.** [Changes and original notice](UPSTREAM.md).
 
 The software is free to redistribute and modify under the **[GNU GPL version 3 only](LICENSE)**, without warranty. The adapted ski databases are provided under **[ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/)**, not GPL. Independent layers and packages have their own terms. Read [Notices](NOTICE.md) before republishing, especially binary builds.
