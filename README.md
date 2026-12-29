@@ -1,6 +1,6 @@
 # Driftline
 
-An offline ski and snowboard tracker for iPhone and Android, built around Mt. Baker, Washington. Explore the mountain in 3D, record a day with your phone locked, then replay a descent from above or from a rider’s point of view. No Driftline account or hosted app server.
+An offline ski and snowboard tracker for iPhone and Android, built around freeride skiing. Explore the mountain in 3D, record a day with your phone locked, then replay a descent from above or from a rider’s point of view. No Driftline account or hosted app server. Built around Mt. Baker but supports most major North American ski resorts.
 
 **1.20.1 · Source beta** — [Install](INSTALL.md) · [Add a mountain](ADD_A_MOUNTAIN.md) · [Report or fix a map issue](CONTRIBUTING.md) · [Privacy](PRIVACY.md)
 
