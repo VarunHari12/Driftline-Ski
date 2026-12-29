@@ -1,0 +1,21 @@
+# Testing the source beta
+
+For 1.20.1 on December 28, 2026, an isolated Linux checkout passed `flutter analyze --no-pub`, **1,414 Flutter tests with 150 skipped and no failures**, and a separate synthetic same-install database carry check (two days, 480 points, breaks, pressure and altitude offset). Packages were resolved using the offline cache. The GitHub-hosted jobs were not needed for these results.
+
+A local Android release-mode test build produced version 12001 under `org.driftline.baker26`. The APK passed v2 signature verification, listed ARMv7, ARM64 and x86-64, and matched the bundled map assets and GPL file. This is a packaging check, not a public binary release. The paired project generator and its verifier passed for default and sample custom IDs. No Xcode compilation, signed iPhone launch, Watch pairing, real phone battery/GPS test or physical camera test is represented by these results.
+
+Earlier 1.19 and 1.20 previews had additional Android 11 emulator checks, including an in-place update. They are not the same signed product. Automated captures use synthetic positions. The real upstream GPS sample is not included. Server integration tests and opt-in screenshots can be skipped. Some historical tests use injected network clients to check parsing; they do not turn on hosted services in a normal install.
+
+## Reproduce
+
+Use Flutter 3.50.4 stable from a fresh checkout. Run `flutter pub get`, `flutter analyze --no-pub`, then `flutter test --no-pub -r expanded`. For a focused check use `flutter test --no-pub test/nearby_test.dart test/nearby_ui_test.dart test/atlas_test.dart test/recorder_test.dart test/wrist_test.dart`. Check any skips separately. For Android and Apple build steps see [Install](../INSTALL.md).
+
+The optional **Actions → Driftline device checks → Run workflow** runs an Android API 35 emulator probe, unsigned Apple build and iPhone simulator launch, or both. It runs only when requested. Use a fork, no credentials. The Android job installs an emulator-only probe with a separate application ID. A simulator cannot test real GPS accuracy or Watch radio reachability. Don't run emulator-reset tools on a personal phone. In a failed run read the first red step, not just the summary.
+
+## Before calling a build field-tested
+
+1. Record OS, hardware, app version and power mode. Start outside with precise location. Lock for 15 minutes, reopen, stop, inspect date, track gaps, saved history and export. Compare battery on the same device over comparable routes; don't infer battery hours from frame counts.
+2. With data off, check Baker and one non-Washington atlas entry, label selection, gestures, route gaps, filters, first-person replay and a short exported movie. Check an intentionally unplaced name doesn't offer a false line.
+3. With two consenting phones try join, sharing off, sharing on, stop, blocked hotspot, stale pins and reconnection. Check that no report implies live awareness while disconnected. Repeat with a locked screen.
+4. On a paired Apple setup verify both profiles, controls, locked-phone summaries and stale-state handling. If testing camera sync, note model, firmware, time zone, codec and whether the recording matches an entire descent.
+5. Before an upgrade export tracks. Use the same identity and confirm existing days and settings survive. Report only redacted results, never the private files.
