@@ -1,0 +1,38 @@
+name: Personal iPhone build
+'on': workflow_dispatch
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: macos-latest
+    timeout-minutes: 50
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: '3.50.4'
+          channel: stable
+      - run: flutter pub get
+      - run: flutter analyze --no-pub
+      - run: flutter test --no-pub test/drift_test.dart test/atlas_test.dart test/rider_test.dart test/operations_test.dart test/mountain_weather_test.dart test/built_test.dart test/shutter_test.dart
+      - name: Build without HealthKit for personal signing
+        run: |
+          set -eu
+          /usr/libexec/PlistBuddy -c 'Delete :com.apple.developer.healthkit' ios/Runner/Runner.entitlements
+          flutter build ios --release --no-codesign --dart-define=PERSONAL_SIGNING=true --build-number=$GITHUB_RUN_NUMBER
+          mkdir Payload
+          cp -R build/ios/iphoneos/Runner.app Payload/
+          zip -qry Driftline-unsigned.ipa Payload
+      - name: Include exact project source and notices
+        run: git archive --format=zip --prefix=Driftline/ -o Driftline-source.zip HEAD
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Driftline-personal
+          path: |
+            Driftline-unsigned.ipa
+            Driftline-source.zip
+            INSTALL.md
+            LICENSE
+          if-no-files-found: error

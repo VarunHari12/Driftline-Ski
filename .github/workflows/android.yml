@@ -1,0 +1,42 @@
+name: Personal Android build
+'on': workflow_dispatch
+permissions:
+  contents: read
+jobs:
+  android:
+    runs-on: ubuntu-latest
+    timeout-minutes: 55
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '21'
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: '3.50.4'
+          channel: stable
+      - name: Build and verify universal APK
+        run: |
+          set -eu
+          flutter config --jdk-dir="$JAVA_HOME"
+          "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" 'platforms;android-37.0' 'build-tools;37.0.0' 'ndk;28.2.13676358'
+          flutter pub get
+          flutter analyze --no-pub
+          flutter test --no-pub test/recorder_test.dart test/receiver_fix_test.dart test/atlas_test.dart test/replay_style_test.dart test/wrist_test.dart
+          flutter build apk --no-pub --release
+          cp build/app/outputs/flutter-apk/app-release.apk Driftline-Android-base.apk
+          "$ANDROID_HOME/build-tools/37.0.0/apksigner" verify --verbose Driftline-Android-base.apk
+          git archive --format=zip --prefix=Driftline/ -o Driftline-source.zip HEAD
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Android-install-kit
+          path: |
+            Driftline-Android-base.apk
+            Sign-Android.cmd
+            Driftline-source.zip
+            INSTALL.md
+            LICENSE
+          if-no-files-found: error

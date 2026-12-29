@@ -1,0 +1,104 @@
+name: Driftline device checks
+'on':
+  workflow_dispatch:
+    inputs:
+      platform:
+        description: Choose a platform (Apple uses macOS minutes)
+        required: true
+        type: choice
+        options: [Android, Apple, Both]
+permissions:
+  contents: read
+jobs:
+  android:
+    if: inputs.platform != 'Apple'
+    runs-on: ubuntu-latest
+    timeout-minutes: 55
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '21'
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: '3.50.4'
+          channel: stable
+      - name: Build universal APK and emulator-only probe
+        run: |
+          set -eu
+          flutter config --jdk-dir="$JAVA_HOME"
+          "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" 'platforms;android-37.0' 'build-tools;37.0.0' 'ndk;28.2.13676358'
+          flutter pub get
+          flutter analyze --no-pub
+          flutter test --no-pub test/recorder_test.dart test/receiver_fix_test.dart test/atlas_test.dart test/replay_style_test.dart test/wrist_test.dart
+          flutter build apk --no-pub --release
+          cp build/app/outputs/flutter-apk/app-release.apk Driftline-Android-base.apk
+          "$ANDROID_HOME/build-tools/37.0.0/apksigner" verify --verbose Driftline-Android-base.apk
+          ORG_GRADLE_PROJECT_driftlineId=org.driftline.baker26.smoke flutter build apk --no-pub --release --target-platform android-x64 -t tool/native_smoke.dart
+          cp build/app/outputs/flutter-apk/app-release.apk smoke.apk
+          (cd android && ./gradlew --stop)
+          git archive --format=zip --prefix=Driftline/ -o Driftline-source.zip HEAD
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Android-install-kit
+          path: |
+            Driftline-Android-base.apk
+            Driftline-source.zip
+            LICENSE
+            Sign-Android.cmd
+            INSTALL.md
+          if-no-files-found: error
+      - name: Allow Android emulator acceleration on this runner
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+      - uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 35
+          target: google_apis
+          arch: x86_64
+          profile: pixel_6
+          ram-size: 2560M
+          emulator-options: -no-snapshot -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none
+          script: bash tool/android_check.sh
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: Android-emulator-evidence
+          path: evidence/
+  apple:
+    if: inputs.platform != 'Android'
+    runs-on: macos-latest
+    timeout-minutes: 55
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: '3.50.4'
+          channel: stable
+      - name: Check iPhone and embedded Apple Watch build (unsigned)
+        run: |
+          set -eu
+          xcodebuild -showsdks
+          ruby -rxcodeproj -e 'puts Xcodeproj::VERSION' || gem install xcodeproj --user-install --no-document
+          bash tool/prepare_watch.sh
+          flutter analyze --no-pub
+          flutter test --no-pub test/recorder_test.dart test/replay_style_test.dart test/receiver_fix_test.dart test/wrist_test.dart
+          flutter build ios --release --no-codesign --dart-define=PERSONAL_SIGNING=true
+          python3 tool/check_apple.py build/ios/iphoneos/Runner.app
+      - name: Launch the iPhone simulator
+        run: |
+          set -eu
+          flutter build ios --simulator --debug --dart-define=PERSONAL_SIGNING=true
+          python3 tool/check_apple.py build/ios/iphonesimulator/Runner.app --launch
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: Apple-build-evidence
+          path: evidence/
