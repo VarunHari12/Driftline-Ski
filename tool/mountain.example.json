@@ -1,0 +1,20 @@
+{
+  "name": "Sun Peaks Resort",
+  "country": "CA",
+  "state": "BC",
+  "key": "1466ef7b97",
+  "lat": 50.891065,
+  "lon": -119.8939379,
+  "width": 7000,
+  "tz": "America/Vancouver",
+  "report": "https://www.sunpeaksresort.com/",
+  "town": "Sun Peaks Mountain Resort",
+  "stateName": "British Columbia",
+  "low": 1196,
+  "high": 2106,
+  "paper": [
+    36
+  ],
+  "area": "9f1d79969a331ae7d0969bf41f5d4910c7d07a0d",
+  "step": 10
+}
