@@ -542,7 +542,7 @@ class _MapScreenState extends State<MapScreen> with SingleTickerProviderStateMix
       _selectedFriend = null;
       _meetupSelected = true;
     });
-    showMeetupSheet(context, me: () => _myPosition, onDirections: _directions.directionsToMeetup);
+    showMeetupSheet(context, me: () => _myPosition, onDirections: _directions.routingEnabled ? _directions.directionsToMeetup : null);
   }
 
   /// Where I am for "how far and which way": the recorder's fix while it is
@@ -704,7 +704,7 @@ class _MapScreenState extends State<MapScreen> with SingleTickerProviderStateMix
             !guiding &&
             !ValleyBoard.of(app.slopeStatus.board, valley, SlopeClock.minutes(app.slopeStatus)).isEmpty;
         // A friend picked on the map: the way to them is one tap.
-        final picked = _selectedFriend == null || dir.active
+        final picked = !dir.routingEnabled || _selectedFriend == null || dir.active
             ? null
             : engine.members.where((m) => m.id == _selectedFriend && m.position != null).firstOrNull;
         final resume = !dir.active && dir.resumeOffer != null;
@@ -746,7 +746,7 @@ class _MapScreenState extends State<MapScreen> with SingleTickerProviderStateMix
               rotatable: true,
               analyses: sessions,
               showWay: _showWay,
-              onLongPress: _dropPin,
+              onLongPress: dir.routingEnabled ? _dropPin : null,
               layers: [
                 if (route != null)
                   RouteLayer(route: route, palette: palette, focusStep: dir.focusStep, doneM: guiding ? dir.progress?.alongM : null),
@@ -944,7 +944,7 @@ class _MapScreenState extends State<MapScreen> with SingleTickerProviderStateMix
                   MapButtonColumn(
                     children: [
                       // Under a directions panel only "me" stays: room for the map.
-                      if (!panel && !compact) MapButton(icon: Icons.directions_rounded, tooltip: 'Where to?', onPressed: _whereTo),
+                      if (dir.routingEnabled && !panel && !compact) MapButton(icon: Icons.directions_rounded, tooltip: 'Where to?', onPressed: _whereTo),
                       if (!panel && !compact)
                       MapButton(
                         icon: Icons.layers_outlined,

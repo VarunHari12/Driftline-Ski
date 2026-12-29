@@ -10,6 +10,8 @@ The December 28 public-source patch (1.20.1) adds bundled legal notices, synthet
 
 The December 29 safety patch (1.20.2) adds launch notices to the phone and optional Watch, repeats precautions on map selections, changes default map layers, removes nearby routing shortcuts, and restricts route and meetup suggestions. It changes no surveyed geometry and adds no service or sign-in.
 
+The December 29 public risk-reduction patch (1.20.3) suspends automatic route guidance in the public app, adds offline warranty and safety information, and removes disputed map features at three Washington ski areas. Source data, search entries, review exclusions and pitch comparisons were updated together. See the [advisory](SAFETY.md#map-advisory). No license change.
+
 ## Original upstream license notice
 
 Fall Line is free software: you can redistribute it and/or modify it under the terms of the GNU

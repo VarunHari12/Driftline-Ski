@@ -1,9 +1,11 @@
-# Install Driftline 1.20.2
+# Install Driftline 1.20.3
 
 > [!WARNING]
 > **This is a work in progress, not a navigation guide.** A successful build doesn’t verify any trail, boundary or route. Maps may omit cliffs or show connections that don’t exist. Don’t rely on Driftline for access, safety or emergency location. [Read the limits before installing](SAFETY.md).
 
 [Windows → iPhone](#iphone-from-windows) | [Mac → iPhone](#iphone-from-mac) | [Windows → Android](#android-from-windows) | [Local Android build](#android-from-source) | [Apple Watch](#apple-watch) | [Updates](#updates-and-backups) | [Troubleshooting](#troubleshooting)
+
+**Before installing:** this version is for recording, map review and replay. Directions are paused. Earlier builds and shared screenshots may show disputed terrain; [read the map advisory](SAFETY.md#map-advisory). The software is supplied as is, subject to [GPL warranty and liability limits](NOTICE.md#warranty-and-liability). There is no remote recall or automatic update.
 
 **Updating?** [Back up first](#updates-and-backups). Keep your old app installed. This is a source project, not a signed store release. Building uses internet and may use GitHub Actions minutes. The installed tracker needs no Driftline server. The repository already contains the unpacked project. Do **not** upload `Driftline.zip`, create another workflow, or put your Apple login in GitHub.
 
@@ -93,7 +95,7 @@ open ios/Runner.xcworkspace
 
 ## First run
 
-The first screen in 1.20.2 is a safety notice, even if you used an earlier version. Read it while stopped. **I understand** opens the app; it does not grant GPS permission. Reopening a running app normally does not interrupt a recording with another launch notice. The optional Watch companion has a shorter notice. Old builds do not update automatically.
+The first screen in 1.20.3 is a safety notice, even if you used an earlier version. Read it while stopped. **I understand** opens the app; it does not grant GPS permission. Reopening a running app normally does not interrupt a recording with another launch notice. The optional Watch companion has a shorter notice. Old builds do not update automatically.
 
 - Grant precise location and notifications. Start a recording outdoors with the app open. If prompted for background location, allow it for locked-screen tracking. On Android check for the recording notification. On iPhone leave Precise Location on. Record for several minutes with the screen locked, reopen, hold Stop, check the date and track in History, then relaunch. Walking may produce a track but no downhill run.
 - Open **Map → Resorts → Mt. Baker** in airplane mode. Check that you can rotate and zoom. On Android update System WebView if WebGL 2 is unavailable. Try the simpler view on older hardware.

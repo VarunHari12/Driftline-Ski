@@ -2,6 +2,14 @@
 
 > **Software checks are not terrain validation.** Passing tests do not establish that a route is passable, a marker is correctly placed or a location is current. [Safety limits](../SAFETY.md)
 
+## Public safety checks · 1.20.3
+
+On December 29, 2026, Flutter analysis passed and 1,424 tests passed with 150 skipped. An Android release-mode test APK (12003) passed v2 signature verification. All 110 bundled map and license files matched the test inputs. Chromium and WebKit ran the viewer with new payloads for Baker, Stevens, Crystal, Alpental, Whistler, Breckenridge, Alta and Jackson Hole. The Baker checks also exercised the Safety panel, a normal lift card and rejected preview requests. These are software checks, not a field test, a physical device check, a signed Apple build or a legal opinion.
+
+Run `flutter test test/public_safety_test.dart test/terrain_safety_test.dart test/atlas_test.dart`. The public tests activate the same local-edition policy as the mobile entry point. Legacy router tests exercise retained code, not an enabled feature. Check that an upgrade cannot resume a previous route. Verify the Safety button on the 3D map, no directions to pins or friends, no generated route or endpoint bearing on a lift card, and no withdrawn labels in the affected atlas entries. Check the license disclosure offline before entering the app. Test while stationary.
+
+## Earlier builds
+
 For 1.20.2 on December 29, 2026, Flutter analysis passed and **1,420 Flutter tests passed, 150 skipped, none failed**. The Android release-mode test APK (12002) passed v2 signature verification and contained the tested map viewer. The Watch source parsed and the paired project generator and verifier passed. This was not an Xcode compile or a physical phone or Watch test.
 
 Chromium and WebKit exercised the bundled viewer against test payloads for Mt. Baker, Stevens Pass, Alpental, Crystal Mountain, Whistler Blackcomb, Jackson Hole, Breckenridge and Alta. The checks covered opening and cancelling flagged references, warnings after reopening and absence of route actions. Baker checks also exercised the Canyon close-up, ski tour and unofficial layers, route previews and a simulated point beyond the outline. These were browser tests, not live GPS, all-resort coverage or on-snow tests.
@@ -12,7 +20,7 @@ A local Android release-mode test build produced version 12001 under `org.driftl
 
 Earlier 1.19 and 1.20 previews had additional Android 11 emulator checks, including an in-place update. They are not the same signed product. Automated captures use synthetic positions. The real upstream GPS sample is not included. Server integration tests and opt-in screenshots can be skipped. Some historical tests use injected network clients to check parsing; they do not turn on hosted services in a normal install.
 
-## Safety regression checks · 1.20.2
+## Historical safety regression checks · 1.20.2 (before routing was paused)
 
 Run `flutter test test/terrain_safety_test.dart test/map_directions_test.dart`. On a stationary test device with networking off:
 

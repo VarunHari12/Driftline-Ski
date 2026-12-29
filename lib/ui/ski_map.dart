@@ -825,7 +825,7 @@ class _SkiMapState extends State<SkiMap> with SingleTickerProviderStateMixin, Wi
             ),
       footer: way.referenceOnly || way.isArea
           ? const Text(terrainReminder, style: TextStyle(color: AppColors.warning))
-          : DirectionsScope.maybeOf(context) == null || destinationOf(way, index: app.pistes.index) == null
+          : DirectionsScope.maybeOf(context)?.routingEnabled != true || destinationOf(way, index: app.pistes.index) == null
           ? null
           : RouteHereAction(way: way, onStart: () => setState(() => _tapped = null)),
       onClose: () => setState(() => _tapped = null),

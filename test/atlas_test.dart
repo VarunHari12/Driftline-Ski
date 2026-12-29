@@ -314,7 +314,7 @@ void main() {
         ways.singleWhere((w) => w['kind'] == 'park')['name'],
         'The Sticks',
       );
-      expect(ways.where((w) => w['kind'] == 'local').length, 29);
+      expect(ways.where((w) => w['kind'] == 'local').length, 25);
       expect(ways.singleWhere((w) => w['kind'] == 'pin')['name'], 'My rock');
       expect(pack['refs'], isNot(contains('The Sticks')));
       final notes = mountainNotes(baker, [

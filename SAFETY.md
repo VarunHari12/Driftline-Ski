@@ -5,6 +5,22 @@
 
 I made this for recording days and looking back at freeride laps. It’s an experimental community project with limited on-snow testing. I can’t guarantee accuracy, completeness, current conditions or future updates. No resort or patrol endorsement is implied.
 
+## Map advisory
+
+**December 29, 2026 · Public source 1.20.3.** Do not follow earlier routes, screenshots or suggested connections. A nearby line can be separated from you by a cliff, creek, closure or uncontrolled terrain. These are reports of possible errors, not verified replacements or findings about what is open.
+
+| Area | What was withheld pending independent review |
+| --- | --- |
+| Mt. Baker | Four approximate labels: Chicken Ridge, Gunner’s Ridge, The Pillows and Willows. The names and placements were disputed. No substitute coordinates were guessed. |
+| Stevens Pass | Tye Bowl Exit. Its depiction could imply a distinct trail or a way out. Cliff detail in the surrounding terrain may be incomplete. |
+| Alpental | Two Edelweiss Bowl sections and the Gunmount section. Their displayed relationship was questioned. The lift is a separate feature. Modeled tree cover may be misleading. |
+
+The public app no longer generates route previews, turn cues or directions to people, pins, lifts, runs or meetups. Recording, map browsing, GPS display and replay remain. **There is no live or guaranteed safety service.** A visible trace is not an instruction to follow it. Pausing directions does not fix underlying geometry, tree cover or cliffs. These are not the only places where data may be wrong.
+
+Older installed apps, screenshots, saved personal data, independent forks and previous commits are not recalled or updated remotely. Do not rely on their map content. To get this change, check the source version, [back up your data and install the updated build](INSTALL.md#updates-and-backups). Builds from other sources may behave differently.
+
+**How to review these limits:** read the launch notice, expand **Known issues & warranty limits**, use **Safety** in detailed 3D, or open **Settings → Safety & map limits**. See [warranty and liability](NOTICE.md#warranty-and-liability). Acknowledgment is not a liability waiver.
+
 ## Local lines, unofficial areas and backcountry
 
 **Stop somewhere safe before using the screen.** Treat an unverified name as a label, not an invitation to ski there. Unofficial does not necessarily mean out of bounds. Out of bounds **is** backcountry, even if a chairlift is visible. Tracks and an open gate do not establish a safe return.
@@ -17,7 +33,7 @@ Read the original guidance: [Avalanche Canada](https://avalanche.ca/pages/avalan
 
 ## When the app warns
 
-In 1.20.2 the phone shows a notice on each cold launch. The optional Watch shows a short version. In detailed 3D the app asks again before opening flagged references, enabling unofficial or touring overlays and requesting a route preview. **Cancel** leaves the selection unopened. Opening a flagged reference clears the previous detailed route. Tap the warning on its card to read it again. There is no “never show again.”
+The phone shows a notice on each cold launch. The optional Watch shows a short version. In detailed 3D the app asks again before opening flagged references or enabling unofficial or touring overlays. **Cancel** leaves the selection unopened. Tap the warning on its card to read it again. There is no “never show again.”
 
 **This is not a boundary alarm.** The checks use tags, names, available outlines and sampled points. A line can cross a hazard between samples. The map cannot reliably tell if you are crossing a rope or whether a recorded track, pin, meeting spot or unlabeled area is hazardous. You can still see features while panning or replaying without a separate full-screen prompt for each one. Never assume a lack of warnings means anything is open, patrolled, in bounds or safe.
 

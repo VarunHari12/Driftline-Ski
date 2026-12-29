@@ -1,5 +1,13 @@
 # Contributing to Driftline
 
+## If a feature could lead someone into danger
+
+Report the affected version, mountain, feature and risk in a [map safety report](https://github.com/VarunHari12/Driftline-Ski/issues/new?template=map.md). Do not post entry instructions, personal tracks, contact details or identifying incident information. This repository is not monitored for emergencies.
+
+For maintainers: preserve the report and affected version. Check the problem from a desk, not by skiing the line. When placement or access is disputed, withhold the feature rather than guess. Check aliases, cached way IDs, search, 2D/3D, replay, statistics and meetup suggestions. Record what changed and what remains uncertain in [the advisory](SAFETY.md#map-advisory). Notify people who might still have an old build where practical. Do not promise a remote fix.
+
+For reinstatement, supply dated independent evidence and reuse rights, document uncertainty, get a separate review and add a regression test. A popular track, an upvote, an old screenshot or a passing software test cannot establish safe access. Keep routing disabled in the public build.
+
 ## Start with your own mountain
 
 [Make a fork](https://github.com/VarunHari12/Driftline-Ski/fork) and use the [mountain guide](ADD_A_MOUNTAIN.md) to improve a local pack. You can maintain your own version or send a small pull request. If you don’t code, [report one error](https://github.com/VarunHari12/Driftline-Ski/issues/new?template=map.md). This project has no regular review schedule.

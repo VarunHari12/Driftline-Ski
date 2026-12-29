@@ -1,3 +1,4 @@
+import 'package:flutter/services.dart' show rootBundle;
 import 'package:material_ui/material_ui.dart';
 
 import 'theme.dart';
@@ -44,15 +45,15 @@ class _Notice extends StatelessWidget {
   static const _launch = [
     (
       'Maps can be wrong',
-      'Driftline is a work in progress. GPS can drift, boundaries can be misplaced and 3D terrain can hide cliffs. A route may show a connection where there is no way through.',
+      'For recording and replay only. GPS can drift and maps can hide cliffs or show false connections. Following them can cause serious injury or death. Directions are disabled.',
     ),
     (
       'A line does not mean it’s open',
-      'Local names and tracks are unverified. Never use this app to choose a descent or find an exit. Obey signs, ropes, closures and patrol. If unsure, stay out.',
+      'Never follow a label, track or friend marker to choose a descent or exit. Obey signs, ropes, closures and patrol. If unsure, stay out.',
     ),
     (
       'Beyond marked trails',
-      'Go with a trained partner. Know your exit. In avalanche terrain each person needs a transceiver, shovel, probe and rescue training. Check current weather and the official avalanche forecast separately. Driftline has no live safety reports.',
+      'Know your exit. Go with a trained partner. In avalanche terrain each person needs a transceiver, shovel, probe and rescue skills. Check the official forecast separately.',
     ),
   ];
   static const _terrain = [
@@ -144,14 +145,23 @@ class _Notice extends StatelessWidget {
                       style: AppType.body.copyWith(color: AppColors.queue),
                     ),
                   ],
-                  const SizedBox(height: Space.xxl),
+                  if (!detail) ...[
+                    const SizedBox(height: Space.lg),
+                    const Text(
+                      'No warranty to the extent permitted by law. Driftline cannot call for rescue.',
+                      style: AppType.body,
+                    ),
+                    const _LimitsDisclosure(),
+                  ],
+                  const SizedBox(height: Space.lg),
                   FilledButton(
                     style: FilledButton.styleFrom(
                       backgroundColor: AppColors.warning,
                       foregroundColor: AppColors.onBright,
                       minimumSize: const Size(0, Sizes.glove),
                       padding: const EdgeInsets.all(Space.lg),
-                      textStyle: Theme.of(context).textTheme.bodyMedium!.merge(AppType.button),
+                      textStyle: Theme.of(context).textTheme.bodyMedium!
+                          .merge(AppType.button),
                     ),
                     onPressed: onRead,
                     child: Text(
@@ -167,4 +177,95 @@ class _Notice extends StatelessWidget {
       ),
     );
   }
+}
+
+const safetySummary =
+    'This experimental map may omit cliffs, misplace labels or falsely suggest a passage. It is not checked by patrol. No live closures, hazard alerts, avalanche bulletins or boundary alarms. Friends may be stale or disconnected. Contact patrol or local emergency services directly for help.';
+const advisory =
+    'Earlier versions and screenshots may show disputed markers at Mt. Baker, a Stevens Pass exit and Alpental connections. Do not follow them. This version withholds those features, not every possible error. No area has been certified safe.';
+const warrantySummary =
+    'The software is supplied as is. GPLv3 sections 15–17 disclaim warranties and limit liability only to the extent permitted by applicable law. No accuracy, availability, fitness for navigation, support or updates are promised. Reading this notice is not a release of legal claims or a restriction on your open-source rights.';
+
+Future<void> showSafetyLimits(BuildContext context) => Navigator.of(context)
+    .push<void>(
+      MaterialPageRoute<void>(
+        builder: (_) => Scaffold(
+          appBar: AppBar(title: const Text('Safety & map limits')),
+          body: SafeArea(
+            child: ListView(
+              padding: const EdgeInsets.all(Space.xl),
+              children: const [
+                Text(
+                  'Do not use for navigation or rescue',
+                  style: AppType.title,
+                ),
+                SizedBox(height: Space.lg),
+                Text(terrainReminder, style: AppType.body),
+                _LimitsDisclosure(initiallyOpen: true),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+
+class _LimitsDisclosure extends StatefulWidget {
+  const _LimitsDisclosure({this.initiallyOpen = false});
+  final bool initiallyOpen;
+  @override
+  State<_LimitsDisclosure> createState() => _LimitsDisclosureState();
+}
+
+class _LimitsDisclosureState extends State<_LimitsDisclosure> {
+  late bool open = widget.initiallyOpen;
+  late final Future<String> terms = rootBundle.loadString('LICENSE').then((
+    text,
+  ) {
+    final start = text.indexOf('15. Disclaimer of Warranty.');
+    final stop = text.indexOf(
+      'END OF TERMS AND CONDITIONS',
+      start < 0 ? 0 : start,
+    );
+    return start >= 0 && stop > start
+        ? text.substring(start, stop).trim()
+        : text;
+  });
+  @override
+  Widget build(BuildContext context) => Column(
+    crossAxisAlignment: CrossAxisAlignment.stretch,
+    children: [
+      TextButton.icon(
+        onPressed: () => setState(() => open = !open),
+        icon: Icon(open ? Icons.expand_less : Icons.expand_more),
+        label: const Text('Known issues & warranty limits'),
+      ),
+      if (open) ...[
+        const Text(advisory, style: AppType.body),
+        const SizedBox(height: Space.lg),
+        const Text(safetySummary, style: AppType.body),
+        const SizedBox(height: Space.lg),
+        const Text(warrantySummary, style: AppType.body),
+        const SizedBox(height: Space.lg),
+        const Text(
+          'GNU GPL v3 · Full text in Settings → Open-source licences',
+          style: AppType.caption,
+        ),
+        const SizedBox(height: Space.md),
+        FutureBuilder<String>(
+          future: terms,
+          builder: (_, snap) => Text(
+            snap.data ??
+                (snap.hasError
+                    ? 'See Settings → Open-source licences.'
+                    : 'Reading the bundled license…'),
+            style: AppType.caption,
+          ),
+        ),
+        TextButton(
+          onPressed: () => setState(() => open = false),
+          child: const Text('Close details'),
+        ),
+      ],
+    ],
+  );
 }

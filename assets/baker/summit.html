@@ -35,7 +35,7 @@
 <div id="bar"><button id="back" aria-label="Back" hidden>‹</button><button id="find"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6"/></svg><span id="title"></span></button><button id="layers" aria-label="Map layers"><svg viewBox="0 0 24 24"><path d="M2 7l10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5"/></svg></button><button id="home" aria-label="Reset map"><svg viewBox="0 0 24 24"><path d="M3 10a9 9 0 1 1 2 8M3 4v6h6"/></svg></button></div>
 <div id="aim" hidden>+</div><button id="near">In view <span id="amount"></span></button><div id="badge"></div><div id="note" hidden></div>
 <div id="side"><button id="north" aria-label="North up"><svg viewBox="0 0 24 24"><path fill="#fe694a" stroke="none" d="M12 0l6 12H6z"/><path fill="#fff" stroke="none" d="M12 24l6-12H6z"/></svg></button><button id="plus" aria-label="Zoom in">+</button><button id="minus" aria-label="Zoom out">−</button><button id="tilt" aria-label="Change tilt"><svg viewBox="0 0 24 24"><path d="M2 18L11 5l4 6 2-3 5 10zM8 10l3 2 2-3"/></svg><small></small></button><button id="locate" aria-label="Center GPS" hidden>◎</button></div>
-<button id="guideBar" hidden></button><button id="bounds">Bounds</button><button id="probe" hidden></button><div id="tray"><button id="me" hidden>Find me</button><button id="atlas" hidden>Resorts</button><button id="navBtn">Navigate</button><button id="statusBtn" hidden>Status</button><button id="compare">Compare</button><button id="simple" hidden>Simple</button><button id="help" aria-label="Map gestures">Gestures</button><button id="cliffs">Canyon</button><button id="runs">Trails</button><button id="tracks">My lines</button><button id="units">US</button></div>
+<button id="guideBar" hidden></button><button id="bounds">Bounds</button><button id="probe" hidden></button><div id="tray"><button id="me" hidden>Find me</button><button id="atlas" hidden>Resorts</button><button id="navBtn">Safety</button><button id="statusBtn" hidden>Status</button><button id="compare">Compare</button><button id="simple" hidden>Simple</button><button id="help" aria-label="Map gestures">Gestures</button><button id="cliffs">Canyon</button><button id="runs">Trails</button><button id="tracks">My lines</button><button id="units">US</button></div>
 <div id="tip">Drag to move · Pinch to zoom · Twist to rotate</div><button id="credit">Not for navigation · © OpenStreetMap · Info</button><section id="sheet" class="glass" hidden></section><div id="loading">Building the mountain…</div>
 <script>
 'use strict';
@@ -82,6 +82,16 @@ function insideExtent(x,z){return edges.some(w=>inPoly(w.p,x,z))}
 const riskWords=/\b(back[ -]?country|side[ -]?country|out[ -]?of[ -]?bounds|oob|off[ -]?piste|hors[ -]?piste|unpatrolled|unofficial|closed area|ski[ -]?tour(ing)?|boundary|avalanche|extreme danger|gate|gunners (bowl|zone)|the canyon|canyon zone|pipeline couloir|shuksan arm|hemispheres)\b/i;
 const areaWarning='Reference only. This is not a route, an entrance or permission to enter.';
 const outsideWarning='Outside the approximate map outline. Assume out of bounds. This is not a patrol boundary.';
+// Public build: never suggest a route, including to a dropped pin or a friend.
+const routingEnabled=false;
+function safetyPanel(){
+ panel('Maps are for reference only','SAFETY  /  NO DIRECTIONS');
+ el('p','Recording and replay only. Do not follow the map to a line, exit, friend or meeting point. Terrain, boundaries and GPS can be wrong. No live conditions or rescue service.');
+ el('p','Disputed features in earlier Baker, Stevens and Alpental maps have been withheld. Other errors can remain. Follow posted signs and patrol, not older maps or screenshots.');
+ reminder('Terrain precautions',areaWarning);
+ btn('Bounds & hazards',fieldMenu,row());
+ if(watchingGPS)btn('Stop map GPS',()=>{send('stopGPS');closeSheet()},row());
+}
 const routeWarning='Do not follow Driftline for navigation. Routes can cross hazards or closures. A dashed gap is not a connection.';
 const riskCache=new WeakMap();
 function terrainReason(w){
@@ -514,8 +524,8 @@ function label(w,x,y,t,c,small,selected){let h=small?19:23;ctx.font=`${small?600
 // The on-device Flutter graph returns map coordinates and progress, never a URL.
 let startAt=null,journey=null,endAt=null,fromFix=false,easyOnly=true,guidance=null,planning=false;
 function clearRoute(){startAt=journey=endAt=guidance=null;follow=false;planning=false;fromFix=false;send('endRoute');$('guideBar').hidden=true;closeSheet();request()}
-function setStart(p,name){clearRoute();startAt={p:[p[0],p[2]],name};sel=nav=null;request()}
-function routeTo(p,name){if(journey){clearRoute()}endAt={p:[p[0],p[2]],name};nav=null;panel('Navigate to '+name,'OFFLINE  /  PREVIEW');let o=row();
+function setStart(p,name){if(!routingEnabled){safetyPanel();return}clearRoute();startAt={p:[p[0],p[2]],name};sel=nav=null;request()}
+function routeTo(p,name){if(!routingEnabled){safetyPanel();return}if(journey){clearRoute()}endAt={p:[p[0],p[2]],name};nav=null;panel('Navigate to '+name,'OFFLINE  /  PREVIEW');let o=row();
  for(let [t,e] of [['Green + blue',true],['Allow harder',false]])btn(t,()=>{easyOnly=e;routeTo(p,name)},o,easyOnly===e);
  el('p','Preview only. No live access or avalanche reports. Verify signs and patrol. Never follow gaps. Know your exit and travel with a trained partner.');
  if(user)btn('From my GPS',()=>planNow(true),row(),true);
@@ -523,19 +533,19 @@ function routeTo(p,name){if(journey){clearRoute()}endAt={p:[p[0],p[2]],name};nav
  if(startAt)btn('From '+startAt.name,()=>planNow(false),row(),true);
  btn('Pick a different start',()=>{let dest=endAt;clearRoute();endAt=dest;request()},row());
 }
-function planNow(liveMode){
+function planNow(liveMode){if(!routingEnabled){safetyPanel();return}
  const start=liveMode?user:startAt?.p,dest=endAt;
  if(!start||!dest)return;
  const outside=edges.length&&[start,dest.p].some(([x,z])=>!insideExtent(x,z));
  if(outside){precautions('No route outside the outline',outsideWarning,clearRoute,'Clear route');return}
  precautions(dest.name,routeWarning,()=>{if(endAt===dest)startPreview(liveMode)},'I understand · Preview only');
 }
-function startPreview(liveMode){let p=liveMode?user:startAt?.p;if(!p||!endAt)return;if(edges.length&&!insideExtent(...p)){clearRoute();panel('Outside map outline','NO ROUTE');reminder('Out of bounds',outsideWarning);return}fromFix=liveMode;guidance=journey=null;planning=true;panel('Finding a route…','OFFLINE');btn('Cancel',clearRoute);if(native)send('route:'+JSON.stringify([...p,...endAt.p,easyOnly,liveMode]));else showRoute(null)}
-function showRoute(data){if(!planning)return;planning=false;if(data&&edges.length&&[...(data.lines||[]),...data.steps,...data.links.map(p=>({p}))].some(w=>w.p?.some(([x,z])=>!insideExtent(x,z)))){clearRoute();panel('Route withheld','OUTSIDE MAP OUTLINE');reminder('Out of bounds',outsideWarning);return}if(!data){panel('No connected route','OFFLINE');el('p',native?'No suitable mapped connection was found. Try another trail endpoint. No shortcut has been drawn.':'This offline demo shows a sample route. Plan custom routes on the phone.');btn('Clear',clearRoute);return}
+function startPreview(liveMode){if(!routingEnabled){safetyPanel();return}let p=liveMode?user:startAt?.p;if(!p||!endAt)return;if(edges.length&&!insideExtent(...p)){clearRoute();panel('Outside map outline','NO ROUTE');reminder('Out of bounds',outsideWarning);return}fromFix=liveMode;guidance=journey=null;planning=true;panel('Finding a route…','OFFLINE');btn('Cancel',clearRoute);if(native)send('route:'+JSON.stringify([...p,...endAt.p,easyOnly,liveMode]));else showRoute(null)}
+function showRoute(data){if(!routingEnabled||!planning)return;planning=false;if(data&&edges.length&&[...(data.lines||[]),...data.steps,...data.links.map(p=>({p}))].some(w=>w.p?.some(([x,z])=>!insideExtent(x,z)))){clearRoute();panel('Route withheld','OUTSIDE MAP OUTLINE');reminder('Out of bounds',outsideWarning);return}if(!data){panel('No connected route','OFFLINE');el('p',native?'No suitable mapped connection was found. Try another trail endpoint. No shortcut has been drawn.':'This offline demo shows a sample route. Plan custom routes on the phone.');btn('Clear',clearRoute);return}
  journey=data;sel=nav=null;follow=false;let paths=[...(data.lines||data.steps),...data.links.map(p=>({p,mode:'Gap'}))];journey.draw=paths.filter(w=>w.p.length>1).map(w=>prep(w));
  let x0=W,z0=W,x1=-W,z1=-W;for(let w of journey.draw)for(let [x,z] of w.p){x0=Math.min(x0,x);x1=Math.max(x1,x);z0=Math.min(z0,z);z1=Math.max(z1,z)}
  cam={x:(x0+x1)*.5,z:(z0+z1)*.5,pitch:68,r:Math.max(300,(x1-x0)*Math.max(1,H/B)*1.42,(z1-z0)*Math.max(1,B/H)*1.44),yaw:0};if(fromFix&&user){follow=true;cam={x:user[0],z:user[1],pitch:59,r:515,yaw:0}}closeSheet();request()}
-function stepsPanel(){if(!journey){if(startAt||endAt){panel('Route planner','OFFLINE');el('p',startAt?'Start: '+startAt.name+'. Select another trail or lift and tap Navigate.':'To '+endAt.name+'. Select a lift or run and choose Start here.');btn('Choose on map',closeSheet);btn('Clear',clearRoute,row());return}
+function stepsPanel(){if(!routingEnabled){safetyPanel();return}if(!journey){if(startAt||endAt){panel('Route planner','OFFLINE');el('p',startAt?'Start: '+startAt.name+'. Select another trail or lift and tap Navigate.':'To '+endAt.name+'. Select a lift or run and choose Start here.');btn('Choose on map',closeSheet);btn('Clear',clearRoute,row());return}
  panel('Where to?',user?'GPS READY  /  OFFLINE':'ROUTE PLANNER  /  OFFLINE');let r=row();if(watchingGPS)btn('Stop map GPS',()=>{send('stopGPS');closeSheet()},r);if(native)btn(user?'Center on me':'Find me',()=>{closeSheet();$('me').click()},r,true);btn('Pick on map',closeSheet,r);el('p','Choose a destination below. Tap Navigate, then From my GPS. To preview, pick a start instead.');r=row();for(let k of ['Runs','Lifts','Lodges'])btn(k,()=>browse(k),r,k==='Runs');el('small','Local lines, zones and backcountry are for reference only. No entry guidance. Never follow a pin or a gap.');if(D.example)btn('See sample route',()=>{planning=true;showRoute(D.example)},row());return}
  panel('Route steps',`${journey.minutes} MIN EST.  /  ${fromFix?'GPS':'PREVIEW'}`);let r=row();if(fromFix&&user){btn('Follow GPS',()=>{follow=true;cam={x:user[0],z:user[1],pitch:57,r:550,yaw:cam.yaw};closeSheet();request()},r,true);if(endAt)btn('Replan',()=>planNow(true),r)}btn('End route',clearRoute,r);el('p','Verify signs and open lifts. Closure data is incomplete. Orange dashes mark unverified connections; do not follow them across terrain.');
  let list=el('div','');list.id='list';journey.steps.forEach((s,i)=>{let b=btn('',()=>{if(s.p.length){let [x,z]=s.p[0];follow=false;cam={x,z,r:510,pitch:63,yaw:cam.yaw};closeSheet();request()}},list);b.className='result';el('b',`${i+1}. ${s.mode} · ${s.label}`,b);el('small',(s.mode==='Ski'?grade({kind:'run',grade:s.grade})[1]+'  ·  ':'')+round(s.length*3.28084)+' ft',b);if(i===guidance?.index)b.style.color='#79ffe1'})}
@@ -551,6 +561,7 @@ function routeOverlay(){let bar=$('guideBar');bar.hidden=!(journey||startAt||end
 function doorstep(w){if(w.door!==undefined)return w.door;let [x,z]=w.p[0],best=null;for(let l of D.items){if(terrainReason(l)||l.p.length<2||!['run','lift'].includes(l.kind))continue;prep(l);for(let p of l.kind==='lift'?[l.path[0],l.path[l.path.length-1]]:l.path){let d=dist(p[0]-x,p[2]-z),cost=d+(bin(l)>=2?60:0);if(d<250&&(!best||cost<best[0]))best=[cost,p,d]}}return w.door=best?Object.assign([...best[1]],{gap:best[2]}):null}
 function controlled(w){return wall&&['The Canyon','Gunners Bowl'].includes(w.name)||ops.bird&&/^pipeline( couloir)?$/i.test(w.name||'')}
 function routeButtons(w,a,b,hi,lo){
+ if(!routingEnabled)return;
  if(terrainReason(w)||!['lift','run','glade','lodge'].includes(w.kind))return;
  let entry=w.kind==='lift'?lo:hi,finish=w.kind==='lift'?hi:lo;
  if(w.kind==='lodge'){entry=finish=doorstep(w);if(!entry)return}
@@ -695,10 +706,10 @@ function displayReference(w,fit=false){
 
  let metric=statsFor(w);if(Array.isArray(metric)){let [p,q]=metric;let choice=btn(`${p}° · Steeper than ${percent(q)} of US ${bins[bin(w)].toLowerCase()} runs  ›`,()=>gradeList(bin(w)),row());choice.style.color='#88f9de';el('small','Sustained pitch · same US grade · built-in terrain')}
  if(!pin&&['run','unofficial','glade'].includes(w.kind))slopeView(w);
- let controls=row();btn(pin?'Frame':'Fit line',()=>{frame();closeSheet()},controls,true);if(!caution&&!pin&&!w.noGuide&&w.kind!=='cliff'&&w.kind!=='unofficial'&&!w.restricted&&!controlled(w)){btn(past?'Start':'Upper end',()=>endpoint(past?a:hi),controls);btn(past?'Finish':'Lower end',()=>endpoint(past?b:lo),controls)}else if(!caution&&['place','note','pin','lodge'].includes(w.kind))btn('Locate',()=>endpoint(a),controls);
+ let controls=row();btn(pin?'Frame':'Fit line',()=>{frame();closeSheet()},controls,true);if(routingEnabled&&!caution&&!pin&&!w.noGuide&&w.kind!=='cliff'&&w.kind!=='unofficial'&&!w.restricted&&!controlled(w)){btn(past?'Start':'Upper end',()=>endpoint(past?a:hi),controls);btn(past?'Finish':'Lower end',()=>endpoint(past?b:lo),controls)}else if(routingEnabled&&!caution&&['place','note','pin','lodge'].includes(w.kind))btn('Locate',()=>endpoint(a),controls);
  if(w.kind==='lift'&&w.rig)btn('See lift',()=>liftView(w),controls);
  if(native&&w.run)btn('Replay run',()=>send(`replay:${w.day}:${w.run}`),controls);
- if(!caution&&!w.noGuide&&!w.approx&&w.kind!=='unofficial'&&!w.restricted&&w.kind!=='pin'&&w.kind!=='note'&&w.kind!=='lodge'&&w.kind!=='park')el('p',w.kind==='cliff'?'Mapped hazard. Its line and shape may be incomplete.':w.kind==='zone'?'Mapped outline, not a route. Check signs and boundaries.':'Endpoints are approximate. Upper and lower pins give bearings only. Follow signs.');
+ if(!caution&&!w.noGuide&&!w.approx&&w.kind!=='unofficial'&&!w.restricted&&w.kind!=='pin'&&w.kind!=='note'&&w.kind!=='lodge'&&w.kind!=='park')el('p',w.kind==='cliff'?'Mapped hazard. Its line and shape may be incomplete.':w.kind==='zone'?'Mapped outline, not a route. Check signs and boundaries.':'Map data can be wrong. No directions or live access status. Obey posted signs and patrol.');
 }
 function layerMenu(){let offset=sheet.hidden?0:sheet.scrollTop;panel('Map layers','DETAILED 3D');
  function group(title){let e=el('small',title);e.style.marginTop='13px';return row()}
@@ -776,7 +787,7 @@ function setup(){
  $('statusBtn').onclick=()=>send('status:');
  $('compare').onclick=benchView;
  $('atlas').hidden=$('simple').hidden=!native;
- $('atlas').onclick=()=>send('atlas');$('simple').onclick=()=>send('simple');$('navBtn').onclick=stepsPanel;$('guideBar').onclick=stepsPanel;
+ $('atlas').onclick=()=>send('atlas');$('simple').onclick=()=>send('simple');$('navBtn').onclick=safetyPanel;$('guideBar').onclick=stepsPanel;
  $('side').append($('home'));$('tracks').textContent='My lines';if(!native)$('tracks').style.setProperty('display','block','important');
  if(D.query&&!D.localName&&D.selection==null&&!D.run)setTimeout(()=>{browse();let input=sheet.querySelector('input');input.value=D.query;input.oninput();input.blur()},20);
 

@@ -13,3 +13,4 @@
 - [ ] Explained what remains uncertain and which sources support the change
 - [ ] Checked that unverified entrances, exits and connections are excluded from routing
 - [ ] Checked the map and search results for misleading grades, boundary or access claims
+- [ ] Checked the public safety tests, earlier versions and [withheld features](../SAFETY.md#map-advisory); no restoration without independent evidence and review

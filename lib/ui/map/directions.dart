@@ -15,6 +15,7 @@ import '../../core/ski_route.dart';
 import '../../core/slope_status.dart';
 import '../../services/app.dart';
 import '../../services/guide_position.dart';
+import '../../services/local_only.dart';
 import '../../services/recorder.dart' show RawFix;
 import '../../services/ski_router.dart';
 import '../../services/terrain_heights.dart';
@@ -50,9 +51,12 @@ class DirectionsController extends ChangeNotifier with WidgetsBindingObserver {
     _guide.addListener(_onGuideFix);
     _guide.recording = app.tracking.isRecording;
     WidgetsBinding.instance.addObserver(this);
-    _readResume();
+    if (routingEnabled) _readResume();
   }
 
+  // The shipped local edition is a recorder and viewer. Keep location
+  // available to the map without offering directions, even with old settings.
+  final bool routingEnabled = !LocalOnly.active;
   final App app;
   late final GuidePosition _guide;
 
@@ -184,6 +188,7 @@ class DirectionsController extends ChangeNotifier with WidgetsBindingObserver {
 
   /// The ways to [d].
   void goTo(Destination d) {
+    if (!routingEnabled) return;
     _stopGuiding();
     destination = d;
     phase = DirectionsPhase.overview;
@@ -197,12 +202,14 @@ class DirectionsController extends ChangeNotifier with WidgetsBindingObserver {
   /// Ways to the start of [way]: a lift is boarded at its bottom, a piste
   /// skied from its top.
   void directionsToWay(MapWay way) {
+    if (!routingEnabled) return;
     final d = destinationOf(way, index: app.pistes.index);
     if (d != null) goTo(d);
   }
 
   /// To a friend, wherever they are: the way follows them as they move.
   bool directionsToFriend(GroupMember m) {
+    if (!routingEnabled) return false;
     final p = m.position;
     if (p == null) return false;
     goTo(Destination(p.lat, p.lon, m.name, kind: DestinationKind.friend, memberId: m.id));
@@ -211,6 +218,7 @@ class DirectionsController extends ChangeNotifier with WidgetsBindingObserver {
 
   /// To the group's meet-up point.
   bool directionsToMeetup() {
+    if (!routingEnabled) return false;
     final m = app.friends.engine.meetup;
     if (m == null) return false;
     goTo(Destination(m.lat, m.lon, m.label ?? 'the meet-up point', kind: DestinationKind.meetup));
@@ -219,6 +227,7 @@ class DirectionsController extends ChangeNotifier with WidgetsBindingObserver {
 
   /// To the saved home, if there is one.
   bool directionsHome() {
+    if (!routingEnabled) return false;
     final h = app.settings.home;
     if (h == null) return false;
     goTo(Destination.fromSaved(h, kind: DestinationKind.home));
@@ -227,6 +236,7 @@ class DirectionsController extends ChangeNotifier with WidgetsBindingObserver {
 
   /// A place picked by a long press: a pin, and the offer of a way there.
   void pin(LatLng at, {String? name}) {
+    if (!routingEnabled) return;
     destination = Destination(at.latitude, at.longitude, name ?? 'Dropped pin');
     phase = DirectionsPhase.pinned;
     fastest = easiest = null;
@@ -285,6 +295,7 @@ class DirectionsController extends ChangeNotifier with WidgetsBindingObserver {
 
   /// Why guidance cannot start now; null when it can.
   String? get cannotStart {
+    if (!routingEnabled) return 'Reference only. Directions are disabled.';
     if (route == null) return 'There is no route to follow.';
     if (myFix(maxAge: startFixMaxAge) == null) {
       return 'Your position is not known right now. Check that location is on for the app, or start '
@@ -376,6 +387,7 @@ class DirectionsController extends ChangeNotifier with WidgetsBindingObserver {
 
   /// The way to where guidance was going before the app stopped.
   void resume() {
+    if (!routingEnabled) return;
     final d = resumeOffer;
     if (d == null) return;
     resumeOffer = null;
@@ -768,6 +780,7 @@ class DirectionsController extends ChangeNotifier with WidgetsBindingObserver {
   /// closing time on it. Worked out again at most every minute, or after
   /// moving 200 m.
   LeaveBy? get homeLeaveBy {
+    if (!routingEnabled) return null;
     final home = app.settings.home;
     if (home == null || !app.tracking.isRecording) return null;
     final checked = app.slopeStatus.checkedAt;
@@ -829,12 +842,14 @@ class DirectionsController extends ChangeNotifier with WidgetsBindingObserver {
   /// About how long from here to [way] the quickest way; null when not
   /// known (no recent position, no graph yet, no way).
   SkiRoute? estimateTo(MapWay way) {
+    if (!routingEnabled) return null;
     final d = destinationOf(way, index: app.pistes.index);
     return d == null ? null : estimateToPoint(d.lat, d.lon);
   }
 
   /// [estimateTo] for a point: the way directions would take.
   SkiRoute? estimateToPoint(double lat, double lon) {
+    if (!routingEnabled) return null;
     final f = myFix();
     if (f == null || groundDistanceM(f.lat, f.lon, lat, lon) <= arrivedM) return null;
     return _ways(Destination(lat, lon, ''), f).chosen(easy: choice == RouteChoice.easiest)?.route;

@@ -6,6 +6,14 @@
 
 **Dependencies.** See [Dart package license texts](docs/DART-NOTICES.txt) for the hosted packages locked at release, plus [Flutter](https://github.com/flutter/flutter/blob/3.50.4/LICENSE). Flutter collects notices under Settings → Open-source licences; the app also bundles the GPL and map notice. Review the licenses of resolved Swift, Gradle and native artifacts for the exact platforms you redistribute. This source snapshot does not ship a compiled app, third-party SDK binaries or signing credentials.
 
+## Warranty and liability
+
+**Driftline is provided as is, without warranty to the extent permitted by law.** For the software, the controlling warranty disclaimer, liability limitation and local-law provisions are [GNU GPL v3 §§15–17](LICENSE#L589-L619). These provisions have exceptions, including where applicable law requires otherwise. No statement here excludes a non-waivable right or is an additional license condition. The separate licenses and notices for data and dependencies still apply.
+
+No one should treat a map, replay, GPS fix, shared location, estimated statistic, test result, sample image or earlier instruction as a guarantee of accuracy, safety, fitness for navigation, availability or error correction. The project does not provide professional guiding, patrol, medical, avalanche or rescue services. It is not monitored for emergencies. No ongoing maintenance, alert delivery or review of a third-party build is promised. See [current safety limitations and affected maps](SAFETY.md).
+
+The in-app acknowledgment presents information. It is not a signed release, a waiver on behalf of another person or a condition on exercising GPL rights. The GPL text has not been modified.
+
 ## If you redistribute
 
 - Give recipients the GPL, notices and modification dates. Keep the covered code GPLv3, without extra downstream restrictions. Do not substitute MIT, a noncommercial restriction or a no-forks rule.

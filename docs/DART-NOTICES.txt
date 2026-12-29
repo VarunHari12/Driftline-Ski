@@ -1,4 +1,4 @@
-Driftline 1.20.2 | Hosted Dart packages in pubspec.lock, including dev and transitive packages.
+Driftline 1.20.3 | Hosted Dart packages in pubspec.lock, including dev and transitive packages.
 Each text is supplied by its package. This is not a list of linked native libraries.
 Flutter SDK: https://github.com/flutter/flutter/blob/3.50.4/LICENSE
 Local raw_gnss is part of the GPL fork.

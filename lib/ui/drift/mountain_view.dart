@@ -494,6 +494,11 @@ class _MountainViewState extends State<MountainView>
 
   Future<void> directions(String message) async {
     clearPlan();
+    // Reject stale or unexpected WebView messages independently of its UI.
+    if (LocalOnly.active) {
+      await js('clearRoute()');
+      return;
+    }
     final token = routing;
     final v = jsonDecode(message.substring(6));
     if (v is! List ||

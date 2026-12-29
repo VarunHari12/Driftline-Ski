@@ -5,6 +5,8 @@
 >
 > I can’t promise the maps are accurate, even at Mt. Baker. A run can be in the wrong place, a cliff can be missing, and a route can appear to connect where there’s no way through. A line or pin does **not** mean terrain is open, in bounds, patrolled or safe. Follow posted signs, closures and ski patrol. [What the map can get wrong](SAFETY.md)
 
+> **Safety update · December 29, 2026.** Do not follow directions, tracks or screenshots from earlier versions. In 1.20.3 I paused automatic directions and withheld disputed map features at Mt. Baker, Stevens Pass and Alpental. Other errors can remain. [Affected features and older builds](SAFETY.md#map-advisory) · [Warranty and liability limits](NOTICE.md#warranty-and-liability)
+
 I started Driftline because I ski **Mt. Baker, Washington**, and wanted to look back at the lines I skied between marked runs. I wanted to tilt the mountain, see the terrain around my GPS track and put local names to the places I’d been.
 
 This is a free, open-source fork of [Fall Line](https://github.com/madmax755/fall-line) for **iPhone and Android**. I’ve only tested it on snow for a few days. I work on it when I need something for my own skiing, so don’t count on regular updates or quick fixes.
@@ -29,7 +31,7 @@ This is a free, open-source fork of [Fall Line](https://github.com/madmax755/fal
 2. **Compare terrain layers.** Pinch to zoom, twist to rotate and slide two fingers together to tilt. In **Layers**, switch between **Topo** for 10 m contours, **Slope** for estimated pitch and **Aspect** for the direction a face points. The angles come from a model, not the current snow surface.
 3. **Replay a recorded track.** GPS can drift or drop out. Bring a saved day back onto the map with **Mine**, or open **History → day → Replay in 3D** to follow a run from above or from a rider’s point of view.
 
-> **These are references, not routes.** Version 1.20.2 warns at launch and again when you open a flagged feature. Unofficial lines, area pins, community traces and ski tours start hidden in detailed 3D. I removed “Navigate nearby” because a trail that looks close can be on the other side of a cliff. A missing warning does **not** mean the terrain is safe. [Read the limits and precautions](SAFETY.md).
+> **These are references, not routes.** Version 1.20.3 warns at launch and again when you open a flagged feature. Unofficial lines, area pins, community traces and ski tours start hidden in detailed 3D. A nearby trail can be on the other side of a cliff. The public build does not offer route previews or guidance to runs, friends or pins. A missing warning does **not** mean the terrain is safe. [Read the limits and precautions](SAFETY.md).
 
 ## Beyond Baker
 
@@ -37,7 +39,7 @@ This is a free, open-source fork of [Fall Line](https://github.com/madmax755/fal
 
 ## Get it on your phone
 
-**1.20.2 · Experimental source beta.** [Read the safety limits](SAFETY.md) before building. The ZIP under **Code → Download ZIP** contains source code, not an installable iPhone or Android app. No App Store or Play listing is required. For the GitHub build routes, fork the repo and run a manual workflow in your own fork. Never put personal signing keys in GitHub.
+**1.20.3 · Experimental source beta for recording and review.** [Read the safety limits](SAFETY.md) before building. The ZIP under **Code → Download ZIP** contains source code, not an installable iPhone or Android app. No App Store or Play listing is required. For the GitHub build routes, fork the repo and run a manual workflow in your own fork. Never put personal signing keys in GitHub.
 
 | Device | Start here | What you need |
 | --- | --- | --- |

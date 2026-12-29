@@ -10,6 +10,7 @@ import '../core/map_way.dart' show europeanGrades;
 import 'package:shared_preferences/shared_preferences.dart';
 import '../services/permissions.dart';
 import 'app_scope.dart';
+import 'terrain_safety.dart';
 import 'drift/inspect3d.dart';
 import 'drift/replay_marker.dart';
 import 'onboarding/onboarding_screen.dart';
@@ -206,7 +207,33 @@ class _SettingsScreenState extends State<SettingsScreen> with WidgetsBindingObse
                   if(!LocalOnly.active) const OfflineMapsRow() else const ListRow(title:"Bundled mountain maps", subtitle:"721 areas · saved layers stay on this phone",chevron:false),
                 ],
               ),
-              SettingsGroup(
+              if (LocalOnly.active) SettingsGroup(
+                title: 'SAFETY & MAP LIMITS',
+                children: [
+                  ListRow(
+                    leading: const Icon(Icons.warning_amber_rounded, color: AppColors.warning),
+                    title: 'Reference only · No directions',
+                    subtitle: 'Review known map issues, risks and warranty limits',
+                    subtitleLines: 3,
+                    onTap: () => showSafetyLimits(context),
+                  ),
+                  if (s.home != null) ListRow(
+                    title: 'Previously saved home',
+                    subtitle: 'Not used for guidance',
+                    trailing: TextButton(onPressed: () async {
+                      if (await confirm(context, title: 'Forget home?', message: 'Remove the saved home location from this phone?', action: 'Forget')) {
+                        await s.setHome(null);
+                      }
+                    }, child: const Text('Forget')),
+                    chevron: false,
+                  ),
+                  if (s.routeRecents.isNotEmpty) ListRow(
+                    title: 'Previous destinations',
+                    trailing: TextButton(onPressed: s.clearRouteRecents, child: const Text('Clear')),
+                    chevron: false,
+                  ),
+                ],
+              ) else SettingsGroup(
                 title: 'DIRECTIONS',
                 footnote: 'Worked out on this phone from the saved piste map; nothing is sent. Times are estimates, '
                     'and lift hours are unofficial.',

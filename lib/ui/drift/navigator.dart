@@ -71,7 +71,7 @@ extension _OfflineNavigation on _DriftHubState {
         if (!await reviewTerrain(context, p.$1) || !mounted) return;
         change(() {
           choice = null;
-          target = terrainRiskName(p.$1) || a.places.contains(p) ? null : p;
+          target = LocalOnly.active || terrainRiskName(p.$1) || a.places.contains(p) ? null : p;
           focus = p.$1;
         });
         return;
@@ -133,11 +133,11 @@ extension _OfflineNavigation on _DriftHubState {
               Text(facts(a, w)),
               const SizedBox(height: 12),
               const Text(
-                'Community map. Endpoints are not necessarily entrances. A bearing is straight-line, not ski directions. No closure or boundary data.',
+                'Reference only. The map does not verify an entrance, exit, closure or patrol boundary.',
                 style: TextStyle(color: muted),
               ),
               for (int j = 0; j < 2; j++)
-                if (!caution &&
+                if (!LocalOnly.active && !caution &&
                     (w is! Piste || w.routable) &&
                     a.inside(ends[j].$1, ends[j].$2))
                   ListTile(
@@ -249,7 +249,7 @@ extension _OfflineNavigation on _DriftHubState {
             Navigator.pop(ctx);
             change(() {
               resetMap();
-              target = terrainRiskName(p.$1) || a.places.contains(p) ? null : p;
+              target = LocalOnly.active || terrainRiskName(p.$1) || a.places.contains(p) ? null : p;
               focus = p.$1;
               centerOn(a, p.$2, p.$3, 3.5);
             });

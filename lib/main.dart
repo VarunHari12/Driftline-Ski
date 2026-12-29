@@ -233,7 +233,7 @@ class _HomeShellState extends State<HomeShell>
           child: IndexedStack(
             index: _index,
             children: [
-              TrackScreen(directions: _directions, onOpenMap: _showDirections),
+              TrackScreen(directions: _directions.routingEnabled ? _directions : null, onOpenMap: _showDirections),
               MapScreen(focusMember: _focusMember, directions: _directions),
               HistoryScreen(reload: _historyReload),
               FriendsScreen(
@@ -250,7 +250,7 @@ class _HomeShellState extends State<HomeShell>
                     (_) => _focusMember.value = MapScreen.meetupFocus,
                   );
                 },
-                directions: _directions,
+                directions: _directions.routingEnabled ? _directions : null,
                 onDirections: _showDirections,
               ),
               SettingsScreen(onOpenFriends: () => _select(_friendsTab)),
