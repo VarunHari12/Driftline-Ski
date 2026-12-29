@@ -1,0 +1,5 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- Fine location is the app's to hold. Buzzing needs this one, which
+         Android grants without asking. -->
+    <uses-permission android:name="android.permission.VIBRATE" />
+</manifest>

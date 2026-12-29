@@ -1,0 +1,823 @@
+{
+ "lifts": [
+  {
+   "name": "POINTE DE LA MASSE",
+   "lift_type": "gondola",
+   "status": "open",
+   "opening_time": "08:55",
+   "closing_time": "16:05"
+  },
+  {
+   "name": "CROISETTE",
+   "lift_type": "gondola",
+   "status": "open",
+   "opening_time": "08:55",
+   "closing_time": "16:45"
+  },
+  {
+   "name": "BETTEX",
+   "lift_type": "chair_lift",
+   "status": "open",
+   "opening_time": "08:55",
+   "closing_time": "16:30"
+  },
+  {
+   "name": "PREYERAND",
+   "lift_type": "cable_car",
+   "status": "open",
+   "opening_time": "08:55",
+   "closing_time": "16:30"
+  },
+  {
+   "name": "MONT DE LA CHAMBRE",
+   "lift_type": "chair_lift",
+   "status": "open",
+   "opening_time": "08:55",
+   "closing_time": "16:30"
+  },
+  {
+   "name": "ROC 1",
+   "lift_type": "gondola",
+   "status": "open",
+   "opening_time": "08:55",
+   "closing_time": "16:30"
+  },
+  {
+   "name": "ROC 2",
+   "lift_type": "chair_lift",
+   "status": "open",
+   "opening_time": "08:55",
+   "closing_time": "16:30"
+  },
+  {
+   "name": "MENUIRES",
+   "lift_type": "chair_lift",
+   "status": "open",
+   "opening_time": "08:55",
+   "closing_time": "16:30"
+  },
+  {
+   "name": "DORON",
+   "lift_type": "chair_lift",
+   "status": "open",
+   "opening_time": "08:55",
+   "closing_time": "16:30"
+  },
+  {
+   "name": "BRUYÈRES 1",
+   "lift_type": "gondola",
+   "status": "open",
+   "opening_time": "08:55",
+   "closing_time": "16:30"
+  },
+  {
+   "name": "BRUYÈRES 2",
+   "lift_type": "gondola",
+   "status": "open",
+   "opening_time": "08:55",
+   "closing_time": "16:30"
+  },
+  {
+   "name": "SUNNY EXPRESS",
+   "lift_type": "chair_lift",
+   "status": "open",
+   "opening_time": "08:55",
+   "closing_time": "16:30"
+  },
+  {
+   "name": "BECCA",
+   "lift_type": "chair_lift",
+   "status": "open",
+   "opening_time": "08:55",
+   "closing_time": "16:30"
+  },
+  {
+   "name": "REBERTY",
+   "lift_type": "magic_carpet",
+   "status": "open",
+   "opening_time": "08:55",
+   "closing_time": "16:30"
+  },
+  {
+   "name": "TORTOLLET",
+   "lift_type": "chair_lift",
+   "status": "open",
+   "opening_time": "08:55",
+   "closing_time": "16:30"
+  },
+  {
+   "name": "MASSE",
+   "lift_type": "platter",
+   "status": "out_of_period",
+   "opening_time": "08:55",
+   "closing_time": "16:30"
+  },
+  {
+   "name": "BIOLLEY 1",
+   "lift_type": "gondola",
+   "status": "out_of_period",
+   "opening_time": "08:55",
+   "closing_time": "16:30"
+  },
+  {
+   "name": "STADE",
+   "lift_type": "platter",
+   "status": "out_of_period",
+   "opening_time": "08:55",
+   "closing_time": "16:30"
+  },
+  {
+   "name": "BRUYÈRES",
+   "lift_type": "magic_carpet",
+   "status": "out_of_period",
+   "opening_time": "08:55",
+   "closing_time": "16:30"
+  },
+  {
+   "name": "JARDIN D'ENFANTS",
+   "lift_type": "platter",
+   "status": "out_of_period",
+   "opening_time": "08:55",
+   "closing_time": "16:30"
+  },
+  {
+   "name": "PELVOUX",
+   "lift_type": "magic_carpet",
+   "status": "out_of_period",
+   "opening_time": "08:55",
+   "closing_time": "16:30"
+  },
+  {
+   "name": "PLAN DE L'EAU",
+   "lift_type": "chair_lift",
+   "status": "out_of_period",
+   "opening_time": "08:55",
+   "closing_time": "16:30"
+  },
+  {
+   "name": "PLANS",
+   "lift_type": "magic_carpet",
+   "status": "out_of_period",
+   "opening_time": "08:55",
+   "closing_time": "16:30"
+  },
+  {
+   "name": "TPS VCS",
+   "lift_type": "magic_carpet",
+   "status": "out_of_period",
+   "opening_time": "08:55",
+   "closing_time": "16:30"
+  },
+  {
+   "name": "TYROLIENNE",
+   "lift_type": "zip_line",
+   "status": "out_of_period",
+   "opening_time": "08:55",
+   "closing_time": "16:30"
+  },
+  {
+   "name": "Test lift 0",
+   "lift_type": "gondola",
+   "status": "out_of_period",
+   "opening_time": "08:55",
+   "closing_time": "16:30"
+  },
+  {
+   "name": "Test lift 1",
+   "lift_type": "gondola",
+   "status": "out_of_period",
+   "opening_time": "08:55",
+   "closing_time": "16:30"
+  },
+  {
+   "name": "Test lift 2",
+   "lift_type": "gondola",
+   "status": "out_of_period",
+   "opening_time": "08:55",
+   "closing_time": "16:30"
+  },
+  {
+   "name": "Test lift 3",
+   "lift_type": "gondola",
+   "status": "out_of_period",
+   "opening_time": "08:55",
+   "closing_time": "16:30"
+  },
+  {
+   "name": "Test lift 4",
+   "lift_type": "gondola",
+   "status": "out_of_period",
+   "opening_time": "08:55",
+   "closing_time": "16:30"
+  }
+ ],
+ "pistes": [
+  {
+   "name": "Masse",
+   "difficulty": "black",
+   "activity_type": "downhill",
+   "status": "open",
+   "grooming": "groomed"
+  },
+  {
+   "name": "Bouquetin",
+   "difficulty": "red",
+   "activity_type": "downhill",
+   "status": "open",
+   "grooming": "groomed"
+  },
+  {
+   "name": "Chemin des Vallons",
+   "difficulty": "green",
+   "activity_type": "downhill",
+   "status": "open",
+   "grooming": "groomed"
+  },
+  {
+   "name": "Bettex",
+   "difficulty": "blue",
+   "activity_type": "downhill",
+   "status": "open",
+   "grooming": "groomed"
+  },
+  {
+   "name": "Les Enverses",
+   "difficulty": "green",
+   "activity_type": "downhill",
+   "status": "open",
+   "grooming": "groomed"
+  },
+  {
+   "name": "Violette",
+   "difficulty": "blue",
+   "activity_type": "downhill",
+   "status": "open",
+   "grooming": "groomed"
+  },
+  {
+   "name": "Chasse",
+   "difficulty": "green",
+   "activity_type": "downhill",
+   "status": "open",
+   "grooming": "groomed"
+  },
+  {
+   "name": "Boulevard Cumin",
+   "difficulty": "blue",
+   "activity_type": "downhill",
+   "status": "open",
+   "grooming": "groomed"
+  },
+  {
+   "name": "Preyerand",
+   "difficulty": "green",
+   "activity_type": "downhill",
+   "status": "open",
+   "grooming": "groomed"
+  },
+  {
+   "name": "Boyes",
+   "difficulty": "blue",
+   "activity_type": "downhill",
+   "status": "open",
+   "grooming": "groomed"
+  },
+  {
+   "name": "Paturages",
+   "difficulty": "green",
+   "activity_type": "downhill",
+   "status": "open",
+   "grooming": "groomed"
+  },
+  {
+   "name": "Boulevard du Doron",
+   "difficulty": "blue",
+   "activity_type": "downhill",
+   "status": "open",
+   "grooming": "groomed"
+  },
+  {
+   "name": "Boulevard du France",
+   "difficulty": "green",
+   "activity_type": "downhill",
+   "status": "open",
+   "grooming": "groomed"
+  },
+  {
+   "name": "Boulevard de la Masse",
+   "difficulty": "blue",
+   "activity_type": "downhill",
+   "status": "open",
+   "grooming": "groomed"
+  },
+  {
+   "name": "Vallons",
+   "difficulty": "green",
+   "activity_type": "downhill",
+   "status": "open",
+   "grooming": "groomed"
+  },
+  {
+   "name": "Gros Tougne",
+   "difficulty": "blue",
+   "activity_type": "downhill",
+   "status": "open",
+   "grooming": "groomed"
+  },
+  {
+   "name": "Longet",
+   "difficulty": "green",
+   "activity_type": "downhill",
+   "status": "open",
+   "grooming": "groomed"
+  },
+  {
+   "name": "Rocher Noir",
+   "difficulty": "blue",
+   "activity_type": "downhill",
+   "status": "open",
+   "grooming": "groomed"
+  },
+  {
+   "name": "Montagnette",
+   "difficulty": "green",
+   "activity_type": "downhill",
+   "status": "open",
+   "grooming": "groomed"
+  },
+  {
+   "name": "Rochers",
+   "difficulty": "blue",
+   "activity_type": "downhill",
+   "status": "open",
+   "grooming": "groomed"
+  },
+  {
+   "name": "Dame Blanche",
+   "difficulty": "green",
+   "activity_type": "downhill",
+   "status": "open",
+   "grooming": "groomed"
+  },
+  {
+   "name": "Mur Rouge",
+   "difficulty": "blue",
+   "activity_type": "downhill",
+   "status": "open",
+   "grooming": "groomed"
+  },
+  {
+   "name": "Fontanettes",
+   "difficulty": "green",
+   "activity_type": "downhill",
+   "status": "open",
+   "grooming": "groomed"
+  },
+  {
+   "name": "Pylones",
+   "difficulty": "blue",
+   "activity_type": "downhill",
+   "status": "open",
+   "grooming": "groomed"
+  },
+  {
+   "name": "Plans",
+   "difficulty": "green",
+   "activity_type": "downhill",
+   "status": "open",
+   "grooming": "groomed"
+  },
+  {
+   "name": "Gaston",
+   "difficulty": "blue",
+   "activity_type": "downhill",
+   "status": "open",
+   "grooming": "groomed"
+  },
+  {
+   "name": "David Douillet Bas",
+   "difficulty": "green",
+   "activity_type": "downhill",
+   "status": "open",
+   "grooming": "groomed"
+  },
+  {
+   "name": "Lac Noir",
+   "difficulty": "blue",
+   "activity_type": "downhill",
+   "status": "open",
+   "grooming": "groomed"
+  },
+  {
+   "name": "Léo Lacroix",
+   "difficulty": "green",
+   "activity_type": "downhill",
+   "status": "open",
+   "grooming": "groomed"
+  },
+  {
+   "name": "Boulevard de la Tête",
+   "difficulty": "blue",
+   "activity_type": "downhill",
+   "status": "open",
+   "grooming": "groomed"
+  },
+  {
+   "name": "Les Plans",
+   "difficulty": "green",
+   "activity_type": "downhill",
+   "status": "open",
+   "grooming": "groomed"
+  },
+  {
+   "name": "Bruyères",
+   "difficulty": "blue",
+   "activity_type": "downhill",
+   "status": "open",
+   "grooming": "groomed"
+  },
+  {
+   "name": "Friendly Natural Park",
+   "difficulty": "green",
+   "activity_type": "downhill",
+   "status": "open",
+   "grooming": "groomed"
+  },
+  {
+   "name": "Allée",
+   "difficulty": "blue",
+   "activity_type": "downhill",
+   "status": "open",
+   "grooming": "groomed"
+  },
+  {
+   "name": "Rassemblement cours de ski",
+   "difficulty": "green",
+   "activity_type": "downhill",
+   "status": "open",
+   "grooming": "groomed"
+  },
+  {
+   "name": "Menuires",
+   "difficulty": "blue",
+   "activity_type": "downhill",
+   "status": "open",
+   "grooming": "groomed"
+  },
+  {
+   "name": "Fréderic Covili",
+   "difficulty": "green",
+   "activity_type": "downhill",
+   "status": "open",
+   "grooming": "groomed"
+  },
+  {
+   "name": "Boulevard du Lac",
+   "difficulty": "blue",
+   "activity_type": "downhill",
+   "status": "open",
+   "grooming": "groomed"
+  },
+  {
+   "name": "Petits Creux",
+   "difficulty": "green",
+   "activity_type": "downhill",
+   "status": "open",
+   "grooming": "groomed"
+  },
+  {
+   "name": "BK Park",
+   "difficulty": "blue",
+   "activity_type": "downhill",
+   "status": "open",
+   "grooming": "groomed"
+  },
+  {
+   "name": "Boulevard des Girauds",
+   "difficulty": "green",
+   "activity_type": "downhill",
+   "status": "open",
+   "grooming": "groomed"
+  },
+  {
+   "name": "Boulevard Gury",
+   "difficulty": "blue",
+   "activity_type": "downhill",
+   "status": "open",
+   "grooming": "groomed"
+  },
+  {
+   "name": "Les Grandes Combes",
+   "difficulty": "green",
+   "activity_type": "downhill",
+   "status": "open",
+   "grooming": "groomed"
+  },
+  {
+   "name": "Enverses",
+   "difficulty": "blue",
+   "activity_type": "downhill",
+   "status": "open",
+   "grooming": "groomed"
+  },
+  {
+   "name": "Alpage",
+   "difficulty": "green",
+   "activity_type": "downhill",
+   "status": "open",
+   "grooming": "groomed"
+  },
+  {
+   "name": "Les grandes Combes",
+   "difficulty": "blue",
+   "activity_type": "downhill",
+   "status": "open",
+   "grooming": "groomed"
+  },
+  {
+   "name": "Lou",
+   "difficulty": "green",
+   "activity_type": "downhill",
+   "status": "open",
+   "grooming": "groomed"
+  },
+  {
+   "name": "Plan du Bouquet",
+   "difficulty": "blue",
+   "activity_type": "downhill",
+   "status": "open",
+   "grooming": "groomed"
+  },
+  {
+   "name": "Boulevard des Echauds",
+   "difficulty": "green",
+   "activity_type": "downhill",
+   "status": "open",
+   "grooming": "groomed"
+  },
+  {
+   "name": "Sample 0",
+   "difficulty": "blue",
+   "activity_type": "downhill",
+   "status": "open",
+   "grooming": "groomed"
+  },
+  {
+   "name": "Sample 1",
+   "difficulty": "green",
+   "activity_type": "downhill",
+   "status": "open",
+   "grooming": "groomed"
+  },
+  {
+   "name": "Sample 2",
+   "difficulty": "blue",
+   "activity_type": "downhill",
+   "status": "open",
+   "grooming": "groomed"
+  },
+  {
+   "name": "Sample 3",
+   "difficulty": "green",
+   "activity_type": "downhill",
+   "status": "open",
+   "grooming": "groomed"
+  },
+  {
+   "name": "Sample 4",
+   "difficulty": "blue",
+   "activity_type": "downhill",
+   "status": "open",
+   "grooming": "groomed"
+  },
+  {
+   "name": "Sample 5",
+   "difficulty": "green",
+   "activity_type": "downhill",
+   "status": "open",
+   "grooming": "groomed"
+  },
+  {
+   "name": "Sample 6",
+   "difficulty": "blue",
+   "activity_type": "downhill",
+   "status": "open",
+   "grooming": "groomed"
+  },
+  {
+   "name": "Sample 7",
+   "difficulty": "green",
+   "activity_type": "downhill",
+   "status": "open",
+   "grooming": "groomed"
+  },
+  {
+   "name": "Sample 8",
+   "difficulty": "blue",
+   "activity_type": "downhill",
+   "status": "open",
+   "grooming": "groomed"
+  },
+  {
+   "name": "Sample 9",
+   "difficulty": "green",
+   "activity_type": "downhill",
+   "status": "open",
+   "grooming": "groomed"
+  },
+  {
+   "name": "Sample 10",
+   "difficulty": "blue",
+   "activity_type": "downhill",
+   "status": "open",
+   "grooming": "groomed"
+  },
+  {
+   "name": "Sample 11",
+   "difficulty": "green",
+   "activity_type": "downhill",
+   "status": "open",
+   "grooming": "groomed"
+  },
+  {
+   "name": "Sample 12",
+   "difficulty": "blue",
+   "activity_type": "downhill",
+   "status": "open",
+   "grooming": "groomed"
+  },
+  {
+   "name": "Sample 13",
+   "difficulty": "green",
+   "activity_type": "downhill",
+   "status": "open",
+   "grooming": "groomed"
+  },
+  {
+   "name": "Sample 14",
+   "difficulty": "blue",
+   "activity_type": "downhill",
+   "status": "open",
+   "grooming": "groomed"
+  },
+  {
+   "name": "Sample 15",
+   "difficulty": "green",
+   "activity_type": "downhill",
+   "status": "open",
+   "grooming": "groomed"
+  },
+  {
+   "name": "Sample 16",
+   "difficulty": "blue",
+   "activity_type": "downhill",
+   "status": "open",
+   "grooming": "groomed"
+  },
+  {
+   "name": "Sample 17",
+   "difficulty": "green",
+   "activity_type": "downhill",
+   "status": "open",
+   "grooming": "groomed"
+  },
+  {
+   "name": "Sample 18",
+   "difficulty": "blue",
+   "activity_type": "downhill",
+   "status": "open",
+   "grooming": "groomed"
+  },
+  {
+   "name": "Sample 19",
+   "difficulty": "green",
+   "activity_type": "downhill",
+   "status": "open",
+   "grooming": "groomed"
+  },
+  {
+   "name": "Sample 20",
+   "difficulty": "blue",
+   "activity_type": "downhill",
+   "status": "open",
+   "grooming": "groomed"
+  },
+  {
+   "name": "Sample 21",
+   "difficulty": "green",
+   "activity_type": "downhill",
+   "status": "open",
+   "grooming": "groomed"
+  },
+  {
+   "name": "Sample 22",
+   "difficulty": "blue",
+   "activity_type": "downhill",
+   "status": "open",
+   "grooming": "groomed"
+  },
+  {
+   "name": "Sample 23",
+   "difficulty": "green",
+   "activity_type": "downhill",
+   "status": "open",
+   "grooming": "groomed"
+  },
+  {
+   "name": "Sample 24",
+   "difficulty": "blue",
+   "activity_type": "downhill",
+   "status": "open",
+   "grooming": "groomed"
+  },
+  {
+   "name": "Sample 25",
+   "difficulty": "green",
+   "activity_type": "downhill",
+   "status": "open",
+   "grooming": "groomed"
+  },
+  {
+   "name": "Sample 26",
+   "difficulty": "blue",
+   "activity_type": "downhill",
+   "status": "open",
+   "grooming": "groomed"
+  },
+  {
+   "name": "Sample 27",
+   "difficulty": "green",
+   "activity_type": "downhill",
+   "status": "open",
+   "grooming": "groomed"
+  },
+  {
+   "name": "Sample 28",
+   "difficulty": "blue",
+   "activity_type": "downhill",
+   "status": "open",
+   "grooming": "groomed"
+  },
+  {
+   "name": "Sample 29",
+   "difficulty": "green",
+   "activity_type": "downhill",
+   "status": "open",
+   "grooming": "groomed"
+  },
+  {
+   "name": "Sample 30",
+   "difficulty": "blue",
+   "activity_type": "downhill",
+   "status": "open",
+   "grooming": "groomed"
+  },
+  {
+   "name": "Sample 31",
+   "difficulty": "green",
+   "activity_type": "downhill",
+   "status": "open",
+   "grooming": "groomed"
+  },
+  {
+   "name": "Sample 32",
+   "difficulty": "blue",
+   "activity_type": "downhill",
+   "status": "open",
+   "grooming": "groomed"
+  },
+  {
+   "name": "Sample 33",
+   "difficulty": "green",
+   "activity_type": "downhill",
+   "status": "open",
+   "grooming": "groomed"
+  },
+  {
+   "name": "Sample 34",
+   "difficulty": "blue",
+   "activity_type": "downhill",
+   "status": "open",
+   "grooming": "groomed"
+  },
+  {
+   "name": "Sample 35",
+   "difficulty": "green",
+   "activity_type": "downhill",
+   "status": "open",
+   "grooming": "groomed"
+  },
+  {
+   "name": "Sample 36",
+   "difficulty": "blue",
+   "activity_type": "downhill",
+   "status": "scheduled",
+   "grooming": "groomed"
+  },
+  {
+   "name": "Path",
+   "activity_type": "walking",
+   "status": "open"
+  }
+ ]
+}

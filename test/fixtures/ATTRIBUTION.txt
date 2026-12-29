@@ -1,0 +1,28 @@
+les_menuires_overpass.json.gz
+  Pistes and lifts around Les Menuires / Val Thorens (bbox 45.24,6.44,45.37,6.64), an Overpass API extract.
+  Map data (c) OpenStreetMap contributors, licensed under the Open Database License (ODbL) 1.0.
+  https://www.openstreetmap.org/copyright
+
+les_menuires_line_ends_ele.json
+  Ground height (m, rounded) at both ends of every piste line and lift in the extract above, keyed
+  "lat,lon" to 6 decimals: SRTM 1 arc-second (30 m) elevation, NASA/USGS, public domain, read
+  through the OpenTopoData API. Used only to check which way the map's lines run.
+
+resort_lines.json
+  One lift and one downhill line per resort, selected from the Fall Line piste tiles listed
+  in the file on 22 December 2026. Map data (c) OpenStreetMap contributors, ODbL 1.0.
+  https://www.openstreetmap.org/copyright
+  Rounded ground heights at the ends of each line (lift start/end, piste start/end) sampled
+  from Mapzen Terrain Tiles at zoom 12. https://github.com/tilezen/joerd/blob/master/docs/attribution.md
+  No recorded tracks.
+
+Synthetic fixture data (not observations): l3v_les_menuires.html and
+open_piste_les_menuires.json use OSM names from the extract above and
+invented operational states for the upstream tests. ODbL 1.0.
+snow/baker, snow/sl_snowbird and snow/iu_vail are synthetic parser inputs.
+open_meteo_forecast.json and snow/om_baker: Open-Meteo, https://open-meteo.com/
+CC BY 4.0 https://creativecommons.org/licenses/by/4.0/ (saved API subsets).
+snow/st_*: NOAA/NWS observations and partners; Canadian station:
+Environment and Climate Change Canada. Contains information licensed under
+the Open Government Licence – Canada https://open.canada.ca/en/open-government-licence-canada
+snow/sn_baker: USDA NRCS SNOTEL. All are offline test inputs only.

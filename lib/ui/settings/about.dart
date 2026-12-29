@@ -1,0 +1,360 @@
+import '../../services/local_only.dart';
+import 'dart:io';
+
+import 'package:material_ui/material_ui.dart';
+import 'package:package_info_plus/package_info_plus.dart';
+
+import '../../data/settings.dart';
+import '../../services/piste_service.dart';
+import '../../services/strava.dart' show stravaCallbackServer;
+import '../../services/tile_cache.dart';
+import '../theme.dart';
+import '../widgets.dart';
+
+const appDisplayName = 'Driftline • Fall Line fork';
+
+/// The phone's own health store, by the name the skier knows it by.
+String get healthStoreName => Platform.isIOS ? 'Apple Health' : 'Health Connect';
+
+/// "1.0.1 (2)", or null when the platform will not say (widget tests).
+Future<String?> loadAppVersion() async {
+  try {
+    final info = await PackageInfo.fromPlatform();
+    if (info.version.isEmpty) return null;
+    return info.buildNumber.isEmpty ? info.version : '${info.version} (${info.buildNumber})';
+  } catch (_) {
+    return null;
+  }
+}
+
+/// Someone else's work the app is built on.
+class DataCredit {
+  /// What the app uses it for.
+  final String use;
+
+  /// Who to thank, as they ask to be credited.
+  final String credit;
+
+  /// Licence or terms, and where it comes from.
+  final String detail;
+  const DataCredit({required this.use, required this.credit, required this.detail});
+}
+
+/// Where the mountain forecast comes from (the request is built in
+/// `core/weather.dart`).
+const weatherHost = 'api.open-meteo.com';
+
+String _host(String url) => Uri.tryParse(url.replaceAll(RegExp(r'[{}]'), ''))?.host ?? url;
+
+/// Everything the app downloads or ships that someone else made. The base
+/// map line follows the tile address in use ([baseTileUrl]).
+List<DataCredit> dataCredits({required String baseTileUrl}) => [
+      if (baseTileUrl == defaultBaseTileUrl)
+        DataCredit(
+          use: 'Base map',
+          credit: '© OpenStreetMap contributors, Protomaps',
+          detail: 'Map data under the Open Database Licence (openstreetmap.org/copyright), drawn in the Protomaps '
+              'basemap style by ${_host(defaultBaseTileUrl)}, legacy caches only.',
+        )
+      else
+        DataCredit(
+          use: 'Base map',
+          credit: 'A map source set in Advanced',
+          detail: 'Tiles come from ${_host(baseTileUrl)}; its own terms apply.',
+        ),
+      const DataCredit(
+        use: 'Pistes and lifts',
+        credit: '© OpenStreetMap contributors',
+        detail: 'Lines and names under the Open Database Licence, from bundled maps or legacy Overpass cache '
+            'in this edition.',
+      ),
+      DataCredit(
+        use: 'Relief shading',
+        credit: 'Terrain Tiles by Mapzen, from the AWS Open Data programme',
+        detail: 'Legacy source: ${_host(terrainTileUrl)}. Built from open elevation data: SRTM, GMTED2010 and 3DEP '
+            'courtesy of the U.S. Geological Survey; EU-DEM, produced using Copernicus data and information funded '
+            'by the European Union; ETOPO1 (NOAA); ArcticDEM; and the national surveys of Austria (Digitales '
+            'Geländemodell Österreich), Norway (© Kartverket), the United Kingdom (© Environment Agency), Canada '
+            '(Open Government Licence – Canada), Australia (© Geoscience Australia), New Zealand (© LINZ) and '
+            'Mexico (INEGI).',
+      ),
+      const DataCredit(
+        use: 'Offline ski atlas',credit:'OpenSkiData / OpenSkiMap.org · © OpenStreetMap contributors (ODbL)',detail:'Skimap.org, Who’s On First, © Mapterhorn. ODbL 1.0: opendatacommons.org/licenses/odbl/1-0/. Buildings © OpenStreetMap contributors, Overture Maps Foundation. USGS 3DEP, USDA NAIP, Mapzen. © ESA WorldCover project 2021 / Contains modified Copernicus Sentinel data (2021), CC BY 4.0. Full notices under Open-source licences.',),const DataCredit(use: 'Mountain weather',
+        credit: 'Weather data by Open-Meteo.com',
+        detail: 'Under CC BY 4.0, from the forecast models of national weather services. Station readings: US National Weather Service and partner networks, USDA NRCS SNOTEL, Environment and Climate Change Canada. Historical caches only, no refresh in this edition.',
+      ),
+      const DataCredit(
+        use: 'Open lifts and pistes',
+        credit: 'open-piste and les3vallees.com',
+        detail: 'Legacy caches from the open-piste service and the Three Valleys opening pages. It can be late or '
+            'wrong; the signs and the lift staff on the mountain are what counts.',
+      ),
+      DataCredit(
+        use: 'Heart rate and workouts',
+        credit: healthStoreName,
+        detail: 'The phone\'s own health store, used only when switched on in Settings. Heart rate comes from '
+            'whatever watch or band writes to it.',
+      ),
+      const DataCredit(
+        use: 'Height above sea level',
+        credit: 'EGM96 geoid model, NGA and NASA',
+        detail: 'Public domain. Built into the app; nothing is downloaded.',
+      ),
+    ];
+
+/// One kind of request the app makes: who gets it and what it tells them.
+class DataFlow {
+  final IconData icon;
+
+  /// What it is for.
+  final String purpose;
+
+  /// The servers asked, as host names. Empty for what stays on the phone.
+  final List<String> hosts;
+
+  /// What the request gives away, and when it is made.
+  final String tells;
+
+  /// How to stop it, if it can be stopped.
+  final String? off;
+  const DataFlow({required this.icon, required this.purpose, required this.hosts, required this.tells, this.off});
+}
+
+/// Every server the app talks to, with what each one learns, and last the
+/// phone's health store, which nothing is sent on from. Nothing else leaves
+/// the phone: this list is checked against the code in the tests.
+///
+/// [accounts]: the app's server offers accounts (or one is signed in to);
+/// without them there is no backup to list.
+List<DataFlow> dataFlows(AppSettings s, {bool accounts = true}) => LocalOnly.active ? [
+ const DataFlow(icon:Icons.map_outlined,purpose:'Maps & reports',hosts:[],tells:'Bundled maps and local caches only. No hosted tiles, forecasts, alert checks, account sync, or uploads. Opening an external source in your browser or exporting a file is your choice.'),
+ const DataFlow(icon:Icons.groups_outlined,purpose:'Friends',hosts:[],tells:'Group members exchange names, local addresses, status and meeting points directly. Turning on sharing adds recent GPS, motion and day totals during recording. Anyone holding the invite has the group key. A copied check-in includes a snapshot. Last fixes expire from view after 4 hours. Leaving clears this phone’s group, not copies on other phones.',off:'Switch off sharing, leave the group, or create a new private group to change the key.'),
+ const DataFlow(icon:Icons.camera_alt_outlined,purpose:'Camera Wi-Fi',hosts:['10.5.5.9','192.168.42.1'],tells:'Direct camera media and controls when requested. Switching networks can interrupt Friends.'),
+ DataFlow(icon:Icons.watch,purpose:'Watch & $healthStoreName',hosts:const [],tells:'Optional paired Watch summaries, local control and device health store. Your phone or OS may separately back up local files or health data.'),
+] : [
+      DataFlow(
+        icon: Icons.map_outlined,
+        purpose: 'The map',
+        hosts: [_host(s.baseTileUrl)],
+        tells: 'Which squares of the map you look at or save. Not your position as such, but the map is usually '
+            'looking at where you are. Squares already on the phone are not asked for again.',
+        off: 'Save your resort in Offline maps and the map needs no connection there.',
+      ),
+      DataFlow(
+        icon: Icons.landscape_outlined,
+        purpose: 'Relief shading on the map',
+        hosts: [_host(terrainTileUrl)],
+        tells: 'The same squares, for the heights that shade the mountains. A square the server does not have yet '
+            'it fetches from the open Terrain Tiles data set itself, passing on nothing about you.',
+      ),
+      DataFlow(
+        icon: Icons.signpost_outlined,
+        purpose: 'Pistes and lifts',
+        hosts: [_host(s.serverUrl), for (final url in PisteService.overpassEndpoints) _host(url)],
+        tells: 'With "Piste maps as you go" on, the friend server is asked for the pistes of the squares of about '
+            '50 km the map is looking at, with nothing else: no name, group or position. Saving an area in Offline '
+            'maps asks it too. Where it has none, OpenStreetMap is asked: the corners of an area you save, the middle '
+            'of the map when you look for resorts, and by itself for an unsaved ski area, rounded to about 5 km.',
+        off: s.autoPisteMaps
+            ? 'Switch off "Piste maps as you go" in Settings.'
+            : 'Switched off in Settings: the map asks for no pistes by itself.',
+      ),
+      DataFlow(
+        icon: Icons.videocam_outlined,
+        purpose: 'Action camera remote & replay',
+        hosts: const ['10.5.5.9','192.168.42.1'],
+        tells: 'On your camera Wi-Fi (GoPro port 8080): check or control the shutter, or request the GoPro clock, either camera’s media list, file details and matching videos. The iPhone GoPro helper uses Bluetooth only when requested to enable camera Wi-Fi. No GPS or video sent to the camera or a server. Up to 64 start times per log. Videos are in the app cache; clear them per day under Timing & storage.',
+        off: 'Skip Camera remote and wireless sync. No background camera connection.',
+      ),
+      DataFlow(
+        icon: Icons.cloud_outlined,
+        purpose: 'Mountain weather',
+        hosts: const [
+          weatherHost,
+          'open-meteo.com',
+          'api.weather.gov',
+          'api.weather.gc.ca',
+          'wcc.sc.egov.usda.gov',
+          'status.live',
+          'iskiuphill.com',
+          'the selected resort',
+        ],
+        tells: 'The position of the ski area, rounded to about 1 km, and the heights of its base and top. '
+            'Only while you are looking at the app, never from the recorder in your pocket. Opening a mountain’s weather page also asks fixed nearby weather stations and the resort’s own snow report, or the listed relays, for that one mountain. It refreshes when the saved copy is over 20 minutes old. Your GPS position is not sent. The last six mountains stay on this phone.',
+        off: s.weatherEnabled ? 'Switch off "Mountain weather" in Settings.' : 'Switched off in Settings: nothing is sent.',
+      ),
+      DataFlow(
+        icon: Icons.rule,
+        purpose: 'Open lifts and pistes',
+        hosts: const ['open-piste.raed.workers.dev', 'www.les3vallees.com'],
+        tells: 'Which resort of the Three Valleys to report on. No position. Only while a map of the area is on screen.',
+        off: s.slopeStatusEnabled
+            ? 'Switch off "Open lifts and pistes" in Settings.'
+            : 'Switched off in Settings: nothing is sent.',
+      ),
+      DataFlow(
+        icon: Icons.groups_outlined,
+        purpose: 'Friends',
+        hosts: [_host(s.serverUrl)],
+        tells: 'Only once you are in a group. Your name; and while you record with sharing on: your position, '
+            'speed, whether you are skiing or on a lift, battery level and the day\'s totals. Also the meeting '
+            'points and status messages you set. The app also asks this server where your friends are.',
+        off: s.group == null
+            ? 'You are not in a group: nothing is sent.'
+            : s.sharingEnabled
+                ? 'Switch off "Share my position" in Settings, or leave the group.'
+                : 'Sharing is switched off: your position is not sent.',
+      ),
+      if (accounts || s.account != null)
+        DataFlow(
+          icon: Icons.cloud_upload_outlined,
+          purpose: 'Account and backup',
+          hosts: [_host(s.account?.serverUrl ?? s.serverUrl)],
+          tells: 'Only if you sign in to an account. Your email address, to send you the sign-in code and to know '
+              'the account by, and whether the phone is an Android or an iPhone. Then the full track of every '
+              'recorded day, the days recorded before you signed in included: each position with its time, height, '
+              'speed, GPS accuracy and air pressure. A day goes up when you stop recording and when you open the '
+              'app, and stays on the server until you delete the day or the account. A day you delete here is '
+              'deleted there the next time the app reaches the server. Heart rate is not part of it.',
+          off: s.account == null
+              ? 'You are not signed in: nothing is sent.'
+              : 'Sign out under Account in Settings and nothing more is sent; what is on the server stays. '
+                  'Delete account, in the same place, removes it from the server.',
+        ),
+      const DataFlow(
+        icon: Icons.directions_outlined,
+        purpose: 'Directions',
+        hosts: [],
+        tells: 'Worked out on this phone from the saved piste map, the lift status already fetched and your own '
+            'recorded pace. Where you are and where you go are not sent anywhere. While directions are on screen '
+            'and nothing records, the app reads your position itself, in the foreground only.',
+      ),
+      DataFlow(
+        icon: Icons.upload_outlined,
+        purpose: 'Strava',
+        // Strava hands the skier back at the server's old address (the
+        // callback registered with Strava); the app asks the server itself.
+        hosts: {stravaHost, _host(stravaCallbackServer(s.serverUrl)), _host(s.serverUrl)}.toList(),
+        tells: 'Only when you tap Upload on a day: that day\'s track, times, heights and heart rate go to Strava, '
+            'as one activity in your account. Connecting goes through Strava\'s own page; the friends server '
+            'passes the sign-in on to the app (Strava requires a secret an app cannot keep) and renews it now '
+            'and then, and keeps none of it. "Save the file" and "Share the file" send nothing themselves.',
+        off: s.stravaAccount == null
+            ? 'Not connected: nothing is sent.'
+            : 'Disconnect Strava in Settings. Nothing is ever uploaded without a tap.',
+      ),
+      const DataFlow(
+        icon: Icons.ac_unit,
+        purpose: 'U.S. atlas and field book',
+        hosts: ['status.live','iskiuphill.com','www.snowbird.com','api.snowbird.com','www.whistlerblackcomb.com','api.weather.gov','avalanche.ca','avalanche.org','utahavalanchecenter.org','www.openstreetmap.org', 'skimap.org', 'basemap.nationalmap.gov','elevation.nationalmap.gov','api.open-meteo.com', 'www.mtbaker.us', 'nwac.us', 'mtnpowder.com', 'www.stevenspass.com', 'skiwhitepass.com'],
+        tells: 'Status checks request the selected resort from its website (see each map’s Status links), status.live, or iSkiUphill for recent daily totals. Alert watches repeat about every five minutes while recording there; matching uses GPS on this phone only. Named reports, sampled days and stars stay local. NWS gets a fixed map center. Avalanche and source links open a browser. Turn off the watch in Map → Status → Alerts. HD downloads request the selected map extent from USGS, never your GPS track. Resort links open third-party sites. Community maps opens the external browser with a fixed resort center or an archive ID, not your location or tracks. Tapping lift refresh requests a public report from the selected resort or MtnPowder. The paired watch can receive summary numbers, not GPS coordinates. Opt-in airtime times and durations are kept locally for matching to GPS replay. Clear them separately in 3D map tools. Saved lines are separate from recordings. Your chosen replay export may show the route and resort. The snow report, '
+            'trail map and avalanche links open external sites. Pins, favorites and journal entries stay in '
+            'app preferences until you remove them separately. Your device backup may include them.',
+        off: 'Leave the status, download and links unopened. The bundled terrain needs no connection.',
+      ),
+      DataFlow(
+        icon: Icons.favorite_border,
+        purpose: healthStoreName,
+        hosts: const [],
+        tells: 'Heart rate is read from it for your days and runs, and each ski day is written to it as a workout '
+            '(start, end and distance). It stays on this phone: the app sends none of it anywhere, friends and the backup of '
+            'an account included, except the heart rate of a day you upload to Strava yourself.',
+        off: s.healthEnabled
+            ? 'Switch off "$healthStoreName" in Settings.'
+            : 'Switched off in Settings: nothing is read or written.',
+      ),
+    ];
+
+/// Strava's website and API (see `services/strava.dart`).
+const stravaHost = 'www.strava.com';
+
+/// What leaves the phone, as a sheet. [accounts]: see [dataFlows].
+Future<void> showDataFlowsSheet(BuildContext context, AppSettings settings, {bool accounts = false}) {
+  final withAccounts = accounts || settings.account != null;
+  return showAppSheet<void>(
+    context,
+    title: 'What leaves this phone',
+    subtitle: LocalOnly.active?"No cloud account or server sync. Use Export all days for your own copy.":withAccounts
+        ? 'No adverts, no analytics, and no account needed. Recorded days stay on this phone unless you export '
+            'them, or sign in to an account to back them up.'
+        : 'No account, no adverts, no analytics. Recorded days stay on this phone until you export them.',
+    builder: (sheet) {
+      final base = DefaultTextStyle.of(sheet).style;
+      final flows = dataFlows(settings, accounts: withAccounts);
+      return Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          for (int i = 0; i < flows.length; i++) ...[
+            if (i > 0) const Padding(padding: EdgeInsets.symmetric(vertical: Space.md), child: Hairline()),
+            Row(
+              children: [
+                ExcludeSemantics(child: Icon(flows[i].icon, size: 20, color: AppColors.textDim)),
+                const SizedBox(width: Space.sm + 2),
+                Expanded(child: Text(flows[i].purpose, style: base.merge(AppType.heading).copyWith(fontSize: 17))),
+              ],
+            ),
+            const SizedBox(height: Space.xs),
+            if (flows[i].hosts.isEmpty)
+              Text('STAYS ON THIS PHONE',
+                  style: base.merge(AppType.monoLabel).copyWith(height: 1.5, color: AppColors.start))
+            else
+              // Host names as they are written (and logged): lowercase, untracked.
+              Text.rich(
+                TextSpan(children: [
+                  TextSpan(text: 'TO  ', style: base.merge(AppType.monoLabel)),
+                  TextSpan(text: flows[i].hosts.join(', '), style: base.merge(AppType.mono).copyWith(fontSize: 13)),
+                ]),
+                style: const TextStyle(height: 1.5),
+              ),
+            const SizedBox(height: Space.xs),
+            Text(flows[i].tells, style: base.merge(AppType.caption).copyWith(color: AppColors.text)),
+            if (flows[i].off != null) ...[
+              const SizedBox(height: Space.xs),
+              Text(flows[i].off!, style: base.merge(AppType.caption)),
+            ],
+          ],
+          const Padding(padding: EdgeInsets.symmetric(vertical: Space.md), child: Hairline()),
+          Text(
+            'Each of these servers sees your phone\'s internet address, as any website does. The map and piste '
+            'requests also say that they come from this app.',
+            style: base.merge(AppType.caption),
+          ),
+        ],
+      );
+    },
+  );
+}
+
+/// The credits as a sheet.
+Future<void> showCreditsSheet(BuildContext context, {required String baseTileUrl}) {
+  return showAppSheet<void>(
+    context,
+    title: 'Map and data credits',
+    subtitle: 'The app stands on other people\'s work. Thank you.',
+    builder: (sheet) {
+      final base = DefaultTextStyle.of(sheet).style;
+      final credits = dataCredits(baseTileUrl: baseTileUrl);
+      return Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          for (int i = 0; i < credits.length; i++) ...[
+            if (i > 0) const Padding(padding: EdgeInsets.symmetric(vertical: Space.md), child: Hairline()),
+            Text(credits[i].use.toUpperCase(), style: base.merge(AppType.monoLabel)),
+            const SizedBox(height: Space.xs),
+            Text(credits[i].credit, style: base.merge(AppType.heading).copyWith(fontSize: 17)),
+            const SizedBox(height: Space.xxs),
+            Text(credits[i].detail, style: base.merge(AppType.caption)),
+          ],
+        ],
+      );
+    },
+  );
+}
+
+/// The licences of the open-source packages the app is built with.
+void showAppLicences(BuildContext context, {String? version}) {
+  showLicensePage(context: context, applicationName: appDisplayName, applicationVersion: version,
+      applicationLegalese: 'Fall Line © 2026 Max Kendall and contributors. Modified by Driftline contributors, 28 December 2026. GPL v3 only. You may modify and redistribute under that license. No warranty. See Driftline in the list below.');
+}
