@@ -1,5 +1,7 @@
 # Testing the source beta
 
+> **Software checks are not terrain validation.** Passing tests do not establish that a route is passable, a marker is correctly placed or a location is current. [Safety limits](../SAFETY.md)
+
 For 1.20.1 on December 28, 2026, an isolated Linux checkout passed `flutter analyze --no-pub`, **1,414 Flutter tests with 150 skipped and no failures**, and a separate synthetic same-install database carry check (two days, 480 points, breaks, pressure and altitude offset). Packages were resolved using the offline cache. The GitHub-hosted jobs were not needed for these results.
 
 A local Android release-mode test build produced version 12001 under `org.driftline.baker26`. The APK passed v2 signature verification, listed ARMv7, ARM64 and x86-64, and matched the bundled map assets and GPL file. This is a packaging check, not a public binary release. The paired project generator and its verifier passed for default and sample custom IDs. No Xcode compilation, signed iPhone launch, Watch pairing, real phone battery/GPS test or physical camera test is represented by these results.

@@ -1,10 +1,17 @@
 # Driftline · Offline 3D maps for freeride skiers and snowboarders
 
-I built Driftline for my home mountain, **Mt. Baker, Washington**. I wanted a map that could answer the questions I had on the chair: Where’s that cliff band locals call Gunsight? Which side of the ridge did I ski on my last lap through the trees?
+> [!WARNING]
+> **Work in progress. Do not rely on Driftline for navigation or safety.**
+>
+> I can’t promise the maps are accurate, even at Mt. Baker. A run can be in the wrong place, a cliff can be missing, and a route can appear to connect where there’s no way through. A line or pin does **not** mean terrain is open, in bounds, patrolled or safe. Follow posted signs, closures and ski patrol. [What the map can get wrong](SAFETY.md)
 
-Driftline is a free, open-source fork of [Fall Line](https://github.com/madmax755/fall-line) for **iPhone and Android**. Look up local names and unofficial lines, tilt the mountain to see how the pitch changes, then replay your own GPS track in 3D. Maps and recording work offline without an account or a server.
+I started Driftline because I ski **Mt. Baker, Washington**, and wanted to look back at the lines I skied between marked runs. I wanted to tilt the mountain, see the terrain around my GPS track and put local names to the places I’d been.
 
-**721 US and Canadian ski area entries** · [Install the beta](INSTALL.md) · [Correct a map](https://github.com/VarunHari12/Driftline-Ski/issues/new?template=map.md) · [Add your mountain](ADD_A_MOUNTAIN.md) · [Privacy](PRIVACY.md)
+This is a free, open-source fork of [Fall Line](https://github.com/madmax755/fall-line) for **iPhone and Android**. I’ve only tested it on snow for a few days. I work on it when I need something for my own skiing, so don’t count on regular updates or quick fixes.
+
+**Know your mountain better than I do?** I’m sharing this as a starting point. [Fork the project](https://github.com/VarunHari12/Driftline-Ski/fork), [check your local map](ADD_A_MOUNTAIN.md) and build on it. If you don’t code, [report a map error](https://github.com/VarunHari12/Driftline-Ski/issues/new?template=map.md). One well-sourced correction helps.
+
+**721 US and Canadian ski area entries, not 721 verified maps.** [Install the beta](INSTALL.md) · [Safety limits](SAFETY.md) · [Privacy](PRIVACY.md)
 
 <p align="center">
   <img src="docs/images/gunsight.jpg" width="30%" alt="Mt. Baker: Gunsight marked as an approximate unofficial area near Chair 1, with alternate local names">
@@ -16,23 +23,21 @@ Driftline is a free, open-source fork of [Fall Line](https://github.com/madmax75
 
 *[Map credits](assets/baker/NOTICE.md): Data from OpenSkiData / OpenSkiMap.org, © OpenStreetMap contributors ([ODbL](https://www.openstreetmap.org/copyright)), Skimap.org, Who's On First, © Mapterhorn. Overture Maps Foundation, USGS, USDA-FSA NAIP, Mapzen. © ESA WorldCover project 2021 / Contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium.*
 
-## Explore Mt. Baker in 3D
+## Review a day at Mt. Baker in 3D
 
 1. **Look up a local name.** Open Mt. Baker in 3D, tap the mountain name and search for **Gunsight**. The ring marks a general area, not a drop-in. Try **Pan Face** to see a named face rather than a guessed path down it. Use **Unofficial**, **Local** and **Community** to separate local names and community traces from graded runs.
-2. **Read the terrain.** Pinch to zoom, twist to rotate and slide two fingers together to tilt. In **Layers**, switch between **Topo** for 10 m contours, **Slope** for estimated pitch and **Aspect** for the direction a face points. Move the crosshair across a roll to see how quickly the angle changes.
-3. **See what you rode.** Record with your phone locked. Bring a saved day back onto the map with **Mine**, or open **History → day → Replay in 3D** to follow a run from above or from a rider’s point of view.
+2. **Compare terrain layers.** Pinch to zoom, twist to rotate and slide two fingers together to tilt. In **Layers**, switch between **Topo** for 10 m contours, **Slope** for estimated pitch and **Aspect** for the direction a face points. The angles come from a model, not the current snow surface.
+3. **Replay a recorded track.** GPS can drift or drop out. Bring a saved day back onto the map with **Mine**, or open **History → day → Replay in 3D** to follow a run from above or from a rider’s point of view.
 
-> **A local name is not a route recommendation.** Unofficial lines can cross cliffs, closures or unpatrolled terrain. The map does not verify entrances, boundaries, snow stability or what’s open. Follow posted signs and patrol instructions, and check the current avalanche forecast separately.
+> **“Navigate nearby” does not mean there’s a way in.** It can stop on a different trail with a cliff or a closure between you and the label. Don’t follow the app’s directions to reach terrain or find an exit.
 
 ## Beyond Baker
 
 **Map → Resorts** includes **495 US and 226 Canadian entries**, from Crystal Mountain and Jackson Hole to Whistler Blackcomb and Revelstoke. Baker has the most local detail, including LiDAR coverage on parts of the mountain. Other areas vary. The community layer includes **318 line traces and 42 area outlines across 94 maps**. Six directory entries have no mapped downhill runs. [How the maps were built](ATLAS.md) · [Baker in 3D](docs/images/baker.jpg)
 
-**Know your mountain?** If a name is off, a line belongs on the other side of a ridge, or a road shows up as a run, [open a map issue](https://github.com/VarunHari12/Driftline-Ski/issues/new?template=map.md) with a public source. No coding needed. Forks and pull requests are welcome.
-
 ## Get it on your phone
 
-**1.20.1 · Source beta.** Pick a route below. The ZIP under **Code → Download ZIP** contains source code, not an installable iPhone or Android app. No App Store or Play listing is required. For the GitHub build routes, fork the repo and run a manual workflow in your own fork. Never put personal signing keys in GitHub.
+**1.20.1 · Experimental source beta.** [Read the safety limits](SAFETY.md) before building. The ZIP under **Code → Download ZIP** contains source code, not an installable iPhone or Android app. No App Store or Play listing is required. For the GitHub build routes, fork the repo and run a manual workflow in your own fork. Never put personal signing keys in GitHub.
 
 | Device | Start here | What you need |
 | --- | --- | --- |
@@ -53,7 +58,7 @@ Windows, macOS and Linux are build hosts, not app targets. There is no browser t
 
 ## Contribute
 
-For code fixes and phone bug reports, start with [Contributing](CONTRIBUTING.md). For a new ski area or a substantial map edit, use the [mountain workflow](ADD_A_MOUNTAIN.md). Please keep actual GPS tracks and group invitations out of issues and pull requests.
+A local name can be useful even when an exact location isn’t known. Leave it unplaced rather than guessing a route. For code fixes and phone bug reports, start with [Contributing](CONTRIBUTING.md). For a new ski area or a substantial map edit, use the [mountain workflow](ADD_A_MOUNTAIN.md). Please keep actual GPS tracks and group invitations out of issues and pull requests.
 
 ```sh
 flutter pub get

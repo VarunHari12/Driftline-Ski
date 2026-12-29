@@ -1,5 +1,8 @@
 # Driftline 1.20 | Skiing with friends offline
 
+> [!WARNING]
+> A friend’s pin can be stale or on the wrong side of a ridge. A meetup pin says nothing about a safe way to get there. Do not use Friends for navigation or rescue. [Safety limits](SAFETY.md)
+
 Use the same 1.20.x build on both phones. The update keeps the ski database in place. It removes old web group credentials, unsent friend fixes, account and Strava sign-ins, custom server addresses and automatic online checks **on this phone**. It cannot delete copies an old server or another member already has. Recreate your group. No email, account, monthly service or hosted relay is used.
 
 ## Before you split up

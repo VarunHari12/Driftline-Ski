@@ -1,5 +1,13 @@
 # Contributing to Driftline
 
+## Start with your own mountain
+
+[Make a fork](https://github.com/VarunHari12/Driftline-Ski/fork) and use the [mountain guide](ADD_A_MOUNTAIN.md) to improve a local pack. You can maintain your own version or send a small pull request. If you don’t code, [report one error](https://github.com/VarunHari12/Driftline-Ski/issues/new?template=map.md). This project has no regular review schedule.
+
+**If a mistake might send someone into dangerous terrain, say so first.** Document what could go wrong. A comment or screenshot is a lead, not proof of access. Check current public sources, preserve uncertainty and keep disputed links out of routing. Don’t enter terrain to validate a report. [Safety limits](SAFETY.md)
+
+## Before submitting
+
 Small corrections are welcome. A single well-sourced trail edit is easier to validate than a resort-wide rewrite. You can fork this project without asking. No commitment to maintain a fork is required.
 
 1. Fork and clone the repo. Make a branch for one change. The app uses Flutter 3.50.4 stable. Run `flutter pub get` and check the [platform setup](INSTALL.md).

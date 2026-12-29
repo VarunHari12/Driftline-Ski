@@ -1,5 +1,8 @@
 # Install Driftline 1.20.1
 
+> [!WARNING]
+> **This is a work in progress, not a navigation guide.** A successful build doesn’t verify any trail, boundary or route. Maps may omit cliffs or show connections that don’t exist. Don’t rely on Driftline for access, safety or emergency location. [Read the limits before installing](SAFETY.md).
+
 [Windows → iPhone](#iphone-from-windows) | [Mac → iPhone](#iphone-from-mac) | [Windows → Android](#android-from-windows) | [Local Android build](#android-from-source) | [Apple Watch](#apple-watch) | [Updates](#updates-and-backups) | [Troubleshooting](#troubleshooting)
 
 **Updating?** [Back up first](#updates-and-backups). Keep your old app installed. This is a source project, not a signed store release. Building uses internet and may use GitHub Actions minutes. The installed tracker needs no Driftline server. The repository already contains the unpacked project. Do **not** upload `Driftline.zip`, create another workflow, or put your Apple login in GitHub.

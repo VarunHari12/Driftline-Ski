@@ -1,5 +1,8 @@
 # Driftline 1.20.1 • US & Canada
 
+> [!WARNING]
+> **Experimental map data.** Coverage counts describe files, not field verification. Trails, cliffs and boundaries may be wrong or missing. Do not follow these maps or directions for navigation. [Safety and map limits](SAFETY.md)
+
 **1.20.1 · Local only.** [Set up offline Friends](NEARBY.md) · [Installation](INSTALL.md). Direct encrypted Wi-Fi updates and QR snapshots replace hosted groups. Recreate old groups. No cloud account, live reports, opening watches, Strava upload or new web downloads. Older release notes below are historical, including any online features.
 
 **Public source edition, December 28.** This is a versioned reference. The 650 extra resort-report search terms described under 1.16 were removed. No service, forecast, alert or online upgrade described in older notes is enabled. See [current documentation](README.md) and [data licenses](assets/baker/NOTICE.md).

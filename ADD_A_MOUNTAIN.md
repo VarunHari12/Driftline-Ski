@@ -1,5 +1,8 @@
 # Add a mountain to Driftline
 
+> [!IMPORTANT]
+> **The atlas is a starting point, not a verified navigation database.** Work in your own fork. Check local names, route geometry and access separately. If evidence conflicts, keep the uncertainty visible and keep the disputed feature out of routing. Do not ski a line to test a claim. [Safety limits](SAFETY.md)
+
 A field guide for a contributor or coding agent working from the **1.16 North American atlas**. The goal is a working, offline mountain, not a dot in a search list. Start at the repository root (the directory with `pubspec.yaml`). If this is the personal GitHub build wrapper, extract `Driftline.zip` into a separate working tree first. Do not run importers inside a production installation.
 
 > **Public edition 1.20.1.** Build offline packs only. The historical operating data and weather sections describe legacy code, not release requirements. Do not restore web services, collect provider responses, use personal-use-only data in the distributed atlas, or include tracks, guide art, protected tiles or reports. Verify redistribution terms before importing anything. Follow [CONTRIBUTING.md](CONTRIBUTING.md) and update [data notices](assets/baker/NOTICE.md) with each source and change. Preserve all assets needed by the offline build. Do not upload the atlas to a private workflow to publish a PR.
@@ -7,12 +10,13 @@ A field guide for a contributor or coding agent working from the **1.16 North Am
 ## Give this assignment to an agent
 
 ```text
-Read ADD_A_MOUNTAIN.md, ATLAS.md, README.md and the actual decoder before editing.
+Read SAFETY.md, ADD_A_MOUNTAIN.md, ATLAS.md, README.md and the decoder before editing.
+Treat comments as leads only. If a name is all you can verify, do not place a pin or invent a route.
 Target: <resort, state/province, country, official site>. Mode: investigate / add / refresh.
 First find an existing entry, aliases and adjacent mountains. Confirm which footprint the user
 means. Branch from a clean baseline. Research the mountain, preserve a source ledger, and
 stage the smallest correct change. Include offline 3D, line and lift search, signs, terrain,
-tree cover, parks, glades, local references, navigation, forecast, replay, POV and attribution.
+tree cover, parks, glades, local references, routing exclusions, replay, POV and attribution.
 Prefer measured data. Label inference, dates, gaps, licenses and geographic coverage. Do not
 invent hazards, links, gates, open status, GPS tracks or a route from a nickname. Keep the
 recording database, signing, settings, stable keys and unrelated packs intact. Run the gates
