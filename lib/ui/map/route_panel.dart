@@ -5,6 +5,7 @@ import '../../core/geo.dart';
 import '../../core/map_way.dart';
 import '../../core/route_guide.dart';
 import '../app_scope.dart';
+import '../terrain_safety.dart';
 import '../friends/distance.dart';
 import '../theme.dart';
 import '../widgets.dart';
@@ -112,7 +113,11 @@ class _PinPanel extends StatelessWidget {
             icon: Icons.directions_rounded,
             size: ButtonSize.glove,
             color: color,
-            onPressed: c.routeToPin,
+            onPressed: () async {
+              if (await reviewTerrain(context, d.name) && context.mounted && identical(c.destination, d)) {
+                c.routeToPin();
+              }
+            },
           ),
         ),
         const SizedBox(height: Space.sm),

@@ -172,6 +172,26 @@ sealed class MapWay {
   }
 }
 
+// A missing flag never proves a trail is safe. Preserve official grades even
+// when excluding a line from route graphs, destinations and meetup suggestions.
+final _riskName = RegExp(
+  r'\b(back[ -]?country|side[ -]?country|out[ -]?of[ -]?bounds|unpatrolled|unofficial|oob|off[ -]?piste|hors[ -]?piste|ski[ -]?tour(ing)?|boundary|avalanche (area|gate)|access gate|extreme danger|closed area|shuksan arm|hemispheres)\b|^(the canyon|gunners bowl|gunners zone|canyon zone|pipeline couloir)$',
+  caseSensitive: false,
+);
+bool terrainRiskName(String s) => _riskName.hasMatch(s.trim());
+
+// Includes the atlas's noGuideIds for isolated graphs without a Region.
+const _noGuide = {1166014968, 1166014971, 1167852426, 1286255434, 1166014969, 1166014970, 1482734758, 1166216592};
+
+extension TerrainRisk on MapWay {
+  bool get referenceOnly => switch (this) {
+    Piste p => p.contextOnly || p.unofficial || p.restricted ||
+        p.rawGrade == Difficulty.freeride || p.rawGrade == Difficulty.extreme ||
+        _noGuide.contains(p.id) || terrainRiskName(p.name),
+    Lift() => false,
+  };
+}
+
 final class Piste extends MapWay {
   /// Null when the map does not say.
   final Difficulty? rawGrade;
@@ -181,8 +201,8 @@ final class Piste extends MapWay {
   bool get connector => connectorIds.contains(id);
   bool get restricted => explicitRestricted || restrictedIds.contains(id);
   bool get contextOnly => contextIds.contains(id);
-  bool get routable => !contextOnly && !unofficial && !omitted && !restricted;
-  bool get countsAsTrail => routable && !connector && !isArea;
+  bool get routable => !omitted && !referenceOnly;
+  bool get countsAsTrail => !contextOnly && !unofficial && !omitted && !restricted && !connector && !isArea;
   Difficulty? get difficulty =>
       contextOnly || unofficial || omitted ? null : rawGrade;
 

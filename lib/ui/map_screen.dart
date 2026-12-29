@@ -17,6 +17,7 @@ import '../services/offline_regions.dart';
 import '../services/permissions.dart';
 import '../services/ratings.dart';
 import 'app_scope.dart';
+import 'terrain_safety.dart';
 import 'run_rating.dart';
 import 'friends/friend_map_layers.dart';
 import 'friends/friend_view.dart';
@@ -423,17 +424,22 @@ class _MapScreenState extends State<MapScreen> with SingleTickerProviderStateMix
   }
 
   /// Press and hold: a pin there, named after what it is on if anything.
-  void _dropPin(LatLng at) {
+  Future<void> _dropPin(LatLng at) async {
     final index = app.pistes.index;
     final near = index == null
         ? null
         : index.nearest(at.latitude, at.longitude, MapWayKind.lift, maxDistanceM: 40) ??
-            index.nearest(at.latitude, at.longitude, MapWayKind.piste, maxDistanceM: 50);
+            index.nearest(at.latitude, at.longitude, MapWayKind.piste, maxDistanceM: 50, includeReferences: true, namedOnly: false);
     setState(() {
       _selectedKey = null;
       _selectedFriend = null;
       _meetupSelected = false;
     });
+    if (near != null && (near.referenceOnly || near.isArea)) {
+      await reviewTerrain(context, near.name);
+      if (mounted) showSnack(context, 'No directions to unverified terrain.');
+      return;
+    }
     Haptics.press();
     _directions.pin(at, name: near == null ? 'Dropped pin' : 'Pin on ${near.name}');
   }
@@ -450,7 +456,8 @@ class _MapScreenState extends State<MapScreen> with SingleTickerProviderStateMix
       builder: (_) => WhereToScreen(index: index, me: f == null ? null : MyPosition(f.lat, f.lon), covers: app.pistes.covers),
     ));
     if (dest == null || !mounted) return;
-    _directions.goTo(dest);
+    if (terrainRiskName(dest.name) && !await reviewTerrain(context, dest.name)) return;
+    if (mounted) _directions.goTo(dest);
   }
 
   void _showRated(PisteRating r) {

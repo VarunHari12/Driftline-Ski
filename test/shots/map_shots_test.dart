@@ -757,6 +757,14 @@ void main() {
       await tester.longPressAt(controller.camera.latLngToScreenOffset(far) + tester.getTopLeft(find.byType(SkiMap)));
       await _snap(tester, 'route_pin_$tag');
       await tester.tap(find.textContaining('Directions to here').first);
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 550));
+      final caution = find.text('I understand · View only');
+      await tester.ensureVisible(caution);
+      await tester.pump();
+      await tester.tap(caution);
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 550));
       await _snap(tester, 'route_none_$tag');
       await tester.tap(find.byTooltip('Close directions'));
       await tester.pump();

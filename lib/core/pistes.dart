@@ -144,7 +144,8 @@ List<MapPlace>? decodePlaces(String body) {
 class _SegRef {
   final MapWay way;
   final int i; // segment from point i to i+1
-  const _SegRef(this.way, this.i);
+  final bool reference;
+  const _SegRef(this.way, this.i, this.reference);
 }
 
 /// Spatial index over piste/lift segments for nearest-way lookups.
@@ -155,7 +156,8 @@ class PisteIndex {
 
   PisteIndex(this.ways) {
     for (final w in ways) {
-      if(w is Piste&&(!w.routable||w.connector))continue;
+      if (w is Piste && (w.omitted || w.connector)) continue;
+      final reference = w.referenceOnly;
       for (int i = 0; i + 1 < w.pointCount; i++) {
         final lat1 = w.coords[2 * i], lon1 = w.coords[2 * i + 1];
         final lat2 = w.coords[2 * i + 2], lon2 = w.coords[2 * i + 3];
@@ -163,7 +165,7 @@ class PisteIndex {
         final c0 = _col(math.min(lon1, lon2)), c1 = _col(math.max(lon1, lon2));
         // Guard against absurdly long segments blowing up the index.
         if ((r1 - r0) > 200 || (c1 - c0) > 200) continue;
-        final ref = _SegRef(w, i);
+        final ref = _SegRef(w, i, reference);
         for (int r = r0; r <= r1; r++) {
           for (int c = c0; c <= c1; c++) {
             (_cells[_key(r, c)] ??= []).add(ref);
@@ -180,7 +182,7 @@ class PisteIndex {
   static int _key(int r, int c) => r * 1000003 + c;
 
   /// Nearest way of [kind] within [maxDistanceM] of the point, or null.
-  MapWay? nearest(double lat, double lon, MapWayKind kind, {double maxDistanceM = 60, bool namedOnly = true}) {
+  MapWay? nearest(double lat, double lon, MapWayKind kind, {double maxDistanceM = 60, bool namedOnly = true, bool includeReferences = false}) {
     // A cell can be narrower than a tap's reach in northern resorts. Use
     // the same metre scale as distanceToSegment to include every candidate.
     final dLat = maxDistanceM / earthRadiusM * 180 / math.pi;
@@ -195,7 +197,8 @@ class PisteIndex {
         if (list == null) continue;
         for (final ref in list) {
           final w = ref.way;
-          if (w.kind != kind) continue;
+          // Map hit tests can open a warning. Never infer a GPS run from a reference.
+          if (w.kind != kind || ref.reference && !includeReferences) continue;
           if (namedOnly && w.name.isEmpty) continue;
           final i = ref.i;
           final d = distanceToSegment(

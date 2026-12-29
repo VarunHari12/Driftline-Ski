@@ -1,4 +1,4 @@
-# Install Driftline 1.20.1
+# Install Driftline 1.20.2
 
 > [!WARNING]
 > **This is a work in progress, not a navigation guide.** A successful build doesn’t verify any trail, boundary or route. Maps may omit cliffs or show connections that don’t exist. Don’t rely on Driftline for access, safety or emergency location. [Read the limits before installing](SAFETY.md).
@@ -92,6 +92,8 @@ open ios/Runner.xcworkspace
 4. On iPhone allow location first, open Driftline → **Settings → Watch connection**, then tap **Refresh** on Watch. Test start with the phone app visible. Check one mark, a stop, History and reconnection. A timeout does not establish whether the phone acted; check it directly.
 
 ## First run
+
+The first screen in 1.20.2 is a safety notice, even if you used an earlier version. Read it while stopped. **I understand** opens the app; it does not grant GPS permission. Reopening a running app normally does not interrupt a recording with another launch notice. The optional Watch companion has a shorter notice. Old builds do not update automatically.
 
 - Grant precise location and notifications. Start a recording outdoors with the app open. If prompted for background location, allow it for locked-screen tracking. On Android check for the recording notification. On iPhone leave Precise Location on. Record for several minutes with the screen locked, reopen, hold Stop, check the date and track in History, then relaunch. Walking may produce a track but no downhill run.
 - Open **Map → Resorts → Mt. Baker** in airplane mode. Check that you can rotate and zoom. On Android update System WebView if WebGL 2 is unavailable. Try the simpler view on older hardware.

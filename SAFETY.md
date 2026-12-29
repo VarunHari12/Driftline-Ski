@@ -5,12 +5,28 @@
 
 I made this for recording days and looking back at freeride laps. It’s an experimental community project with limited on-snow testing. I can’t guarantee accuracy, completeness, current conditions or future updates. No resort or patrol endorsement is implied.
 
+## Local lines, unofficial areas and backcountry
+
+**Stop somewhere safe before using the screen.** Treat an unverified name as a label, not an invitation to ski there. Unofficial does not necessarily mean out of bounds. Out of bounds **is** backcountry, even if a chairlift is visible. Tracks and an open gate do not establish a safe return.
+
+- Go with a capable, trained partner. In deep snow keep each other in sight. Avoid tree wells. Expose only one person at a time to avalanche terrain, and regroup away from avalanche paths and runouts.
+- Everyone in avalanche terrain needs a working avalanche transceiver, shovel and probe. Check transceivers as a group. Get avalanche education and practice companion rescue. Gear alone does not make a route safe.
+- Know the terrain, route, exit, alternatives and turnaround plan independently of the app. Check current access rules, weather, snow and the official regional avalanche forecast. Leave your plan and return time with someone. Do not count on cell service, patrol, avalanche control or rescue outside the ski area. If unsure, stay out.
+
+Read the original guidance: [Avalanche Canada](https://avalanche.ca/pages/avalanche-risk-reduction-procedures) · [Avalanche.org: lift-access backcountry](https://avalanche.org/avalanche-encyclopedia/terrain/lift-access-backcountry-sidecountry/) · [Baker boundary crossing policy](https://www.mtbaker.us/safety-education/mountain-safety/backcountry-policy/) · [Baker Canyon, Gunners and Extreme Danger rules](https://www.mtbaker.us/safety-education/mountain-safety/extreme-danger-gunners-canyon-zones/) · [Tree wells and deep snow](https://www.mtbaker.us/safety-education/mountain-safety/tree-well-deep-snow-safety/). Check the current rules where you ride. These are not universal resort policies.
+
+## When the app warns
+
+In 1.20.2 the phone shows a notice on each cold launch. The optional Watch shows a short version. In detailed 3D the app asks again before opening flagged references, enabling unofficial or touring overlays and requesting a route preview. **Cancel** leaves the selection unopened. Opening a flagged reference clears the previous detailed route. Tap the warning on its card to read it again. There is no “never show again.”
+
+**This is not a boundary alarm.** The checks use tags, names, available outlines and sampled points. A line can cross a hazard between samples. The map cannot reliably tell if you are crossing a rope or whether a recorded track, pin, meeting spot or unlabeled area is hazardous. You can still see features while panning or replaying without a separate full-screen prompt for each one. Never assume a lack of warnings means anything is open, patrolled, in bounds or safe.
+
 ## What can go wrong
 
 | What you see | What it can’t tell you |
 | --- | --- |
 | A named run, local label or dotted ring | A familiar name may be misplaced. A ring is not a surveyed boundary or an entrance. Gunsight at Baker is an approximate area, not a drop-in. |
-| A route, turn prompt or **Navigate nearby** | A suggested connection may be wrong. A nearby trail can be separated from the target by cliffs, gullies or a closure. A past GPS track is not a recommended route. |
+| A route, turn prompt or **Navigate nearby** in older builds | A suggested connection may be wrong. A nearby trail can be separated from the target by cliffs, gullies or a closure. A past GPS track is not a recommended route. |
 | A boundary, gate, grade or **Check access** label | Lines may be missing, outdated or unofficial. The app does not confirm permission, patrol coverage, current openings or a safe way back. A missing warning does not mean access is allowed. |
 | A 3D view, slope color or first-person replay | Elevation samples can smooth over cliffs and cannot reliably show overhangs. Trees and snow are modeled. A camera path cannot establish a clear landing or a passable gap. Slope colors are not avalanche forecasts. |
 | Your dot, a friend’s pin or a meetup | GPS may drift, jump across a ridge or stop updating. A last known position may be stale. Friends is not a rescue system and does not alert patrol. |

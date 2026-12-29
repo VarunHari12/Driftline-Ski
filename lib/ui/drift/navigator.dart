@@ -44,9 +44,20 @@ extension _OfflineNavigation on _DriftHubState {
     centerOn(a, w.coords[j], w.coords[j + 1], 1.8);
   }
 
-  void pickAt(DriftView v, Offset tap) {
+  bool _needsReview(Relief a, MapWay w) =>
+      w.referenceOnly ||
+      w.isArea ||
+      a.region?.local.contains(w.name) == true ||
+      a.region?.noGuideIds.contains(w.id) == true ||
+      a.region?.trailName(w).contains('Local name:') == true;
+
+  Future<void> pickAt(DriftView v, Offset tap) async {
     final w = v.pick(tap, lines: lines, lifts: lifts, chosen: choice);
     if (w != null) {
+      if (_needsReview(v.land, w) && !await reviewTerrain(context, w.name)) {
+        return;
+      }
+      if (!mounted) return;
       change(() {
         choice = w;
         focus = null;
@@ -57,9 +68,10 @@ extension _OfflineNavigation on _DriftHubState {
     final a = v.land;
     for (final p in [...pins, ...a.places]) {
       if (a.inside(p.$2, p.$3) && (v.at(p.$2, p.$3) - tap).distance < 15) {
+        if (!await reviewTerrain(context, p.$1) || !mounted) return;
         change(() {
           choice = null;
-          target = p;
+          target = terrainRiskName(p.$1) || a.places.contains(p) ? null : p;
           focus = p.$1;
         });
         return;
@@ -70,6 +82,7 @@ extension _OfflineNavigation on _DriftHubState {
         final outline = Path()
           ..addPolygon([for (final p in line) v.at(p.$1, p.$2)], true);
         if (outline.contains(tap)) {
+          if (!await reviewTerrain(context, name) || !mounted) return;
           change(() {
             choice = null;
             target = null;
@@ -87,7 +100,10 @@ extension _OfflineNavigation on _DriftHubState {
     });
   }
 
-  void wayInfo(Relief a, MapWay w) {
+  Future<void> wayInfo(Relief a, MapWay w) async {
+    final caution = _needsReview(a, w);
+    if (caution && !await reviewTerrain(context, w.name)) return;
+    if (!mounted) return;
     final p = w.coords;
     final ends = [(p.first, p[1]), (p[p.length - 2], p.last)]
       ..sort(
@@ -112,6 +128,8 @@ extension _OfflineNavigation on _DriftHubState {
                   fontSize: 24,
                 ),
               ),
+              if (caution)
+                const Text(terrainReminder, style: TextStyle(color: sun)),
               Text(facts(a, w)),
               const SizedBox(height: 12),
               const Text(
@@ -119,7 +137,8 @@ extension _OfflineNavigation on _DriftHubState {
                 style: TextStyle(color: muted),
               ),
               for (int j = 0; j < 2; j++)
-                if ((w is! Piste || w.routable) &&
+                if (!caution &&
+                    (w is! Piste || w.routable) &&
                     a.inside(ends[j].$1, ends[j].$2))
                   ListTile(
                     contentPadding: EdgeInsets.zero,
@@ -223,11 +242,14 @@ extension _OfflineNavigation on _DriftHubState {
           title: Text(p.$1),
           subtitle: Text(sub),
           trailing: trailing,
-          onTap: () {
+          onTap: () async {
+            if (!await reviewTerrain(ctx, p.$1) || !ctx.mounted || !mounted) {
+              return;
+            }
             Navigator.pop(ctx);
             change(() {
               resetMap();
-              target = p;
+              target = terrainRiskName(p.$1) || a.places.contains(p) ? null : p;
               focus = p.$1;
               centerOn(a, p.$2, p.$3, 3.5);
             });
@@ -292,7 +314,10 @@ extension _OfflineNavigation on _DriftHubState {
           leading: const Icon(Icons.layers_outlined, color: Color(0xffb8a4ff)),
           title: Text(name),
           subtitle: const Text('Mapped zone • not a route'),
-          onTap: () {
+          onTap: () async {
+            if (!await reviewTerrain(ctx, name) || !ctx.mounted || !mounted) {
+              return;
+            }
             Navigator.pop(ctx);
             change(() {
               resetMap();
@@ -324,8 +349,11 @@ extension _OfflineNavigation on _DriftHubState {
           ListTile(
             leading: const Icon(Icons.terrain, color: sun),
             title: Text(name),
-            subtitle: const Text('Map reference • view in Mountain 3D'),
-            onTap: () {
+            subtitle: const Text('Unverified · view only in Mountain 3D'),
+            onTap: () async {
+              if (!await reviewTerrain(ctx, name) || !ctx.mounted || !mounted) {
+                return;
+              }
               Navigator.pop(ctx);
               mountain(a, null, name);
             },
@@ -344,21 +372,25 @@ extension _OfflineNavigation on _DriftHubState {
                 ? 'Unofficial • no verified geometry'
                 : 'Name only • no verified geometry',
           ),
-          onTap: () => showDialog<void>(
-            context: ctx,
-            builder: (c) => AlertDialog(
-              title: Text(name),
-              content: Text(
-                '${a.region?.refNotes[name] ?? "Map reference."} Not a verified GPS line. It may be outside the ski area. Check signs and patrol. Use your own recording to save a private trail.',
-              ),
-              actions: [
-                TextButton(
-                  onPressed: () => Navigator.pop(c),
-                  child: const Text('Close'),
+          onTap: () async {
+            if (!await reviewTerrain(ctx, name) || !ctx.mounted) return;
+            await showDialog<void>(
+              context: ctx,
+              builder: (c) => AlertDialog(
+                scrollable: true,
+                title: Text(name),
+                content: Text(
+                  '${a.region?.refNotes[name] ?? "Map reference."} Not a verified GPS line. It may be outside the ski area. Check signs and patrol. Use your own recording to save a private trail.',
                 ),
-              ],
-            ),
-          ),
+                actions: [
+                  TextButton(
+                    onPressed: () => Navigator.pop(c),
+                    child: const Text('Close'),
+                  ),
+                ],
+              ),
+            );
+          },
         ),
       );
     }

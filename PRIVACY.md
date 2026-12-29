@@ -1,6 +1,8 @@
 # What leaves the phone
 
-Driftline 1.20.1, December 28, 2026. This describes the fork, not Fall Line or third-party installers.
+Driftline 1.20.2, December 29, 2026. This describes the fork, not Fall Line or third-party installers.
+
+**Safety notices.** Acknowledgments stay in memory. Driftline does not upload them or save them as a permanent waiver.
 
 **Recording.** Location, altitude, timestamps, activity statistics, optional motion/health data, notes and preferences are stored locally. Location can continue while the screen is locked during a recording. Hold Stop and verify that recording ended. You can revoke permissions in system settings. A prior version may have saved reports or other local caches. There is no hosted Driftline account, analytics service, device recovery service or live conditions feed. Old sign-ins are removed locally; this does not delete data from any former provider.
 

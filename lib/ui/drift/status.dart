@@ -12,6 +12,8 @@ import '../../services/access_inventory.dart';
 import '../../core/operations.dart';
 import '../../services/operations_service.dart';
 import '../app_scope.dart';
+import '../terrain_safety.dart';
+import '../../core/map_way.dart' show terrainRiskName;
 import 'scene.dart';
 
 Future<String?> showStatus(
@@ -501,6 +503,11 @@ class _StatusState extends State<StatusScreen>
                   [r.kind, if (r.note.isNotEmpty) r.note].join(' · '),
                   style: _sub,
                 ),
+                if (['Gate', 'Zone', 'Local', 'Unofficial', 'Community', 'Unpatrolled', 'Trail area'].contains(r.kind) || terrainRiskName(r.name))
+                  TextButton(
+                    onPressed: () => reviewTerrain(context, r.name),
+                    child: const Text('Check partner, gear & exit · Unverified', style: TextStyle(color: sun)),
+                  ),
                 if (n >= 10 && o * 5 <= n)
                   Text(
                     'Unusual • $o of $n prior days',

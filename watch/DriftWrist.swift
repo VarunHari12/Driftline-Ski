@@ -146,5 +146,21 @@ struct Dashboard: View {
 
 @main struct DriftWrist: App {
     @StateObject private var wrist = Wrist()
-    var body: some Scene { WindowGroup { Dashboard(link: wrist) } }
+    @State private var acknowledged = false
+    var body: some Scene {
+        WindowGroup {
+            if acknowledged {
+                Dashboard(link: wrist)
+            } else {
+                ScrollView {
+                    VStack(alignment: .leading, spacing: 8) {
+                        Text("Driftline beta").bold().foregroundStyle(.orange)
+                        Text("Not for navigation or rescue. GPS and maps can be wrong. Obey signs, closures and patrol.")
+                        Text("Know your exit. Go with a trained partner. In avalanche terrain each person needs a transceiver, shovel, probe and rescue skills.")
+                        Button("I understand") { acknowledged = true }.tint(.orange)
+                    }.font(.caption)
+                }
+            }
+        }
+    }
 }

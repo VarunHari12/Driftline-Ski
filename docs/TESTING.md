@@ -2,11 +2,23 @@
 
 > **Software checks are not terrain validation.** Passing tests do not establish that a route is passable, a marker is correctly placed or a location is current. [Safety limits](../SAFETY.md)
 
+For 1.20.2 on December 29, 2026, Flutter analysis passed and **1,420 Flutter tests passed, 150 skipped, none failed**. The Android release-mode test APK (12002) passed v2 signature verification and contained the tested map viewer. The Watch source parsed and the paired project generator and verifier passed. This was not an Xcode compile or a physical phone or Watch test.
+
+Chromium and WebKit exercised the bundled viewer against test payloads for Mt. Baker, Stevens Pass, Alpental, Crystal Mountain, Whistler Blackcomb, Jackson Hole, Breckenridge and Alta. The checks covered opening and cancelling flagged references, warnings after reopening and absence of route actions. Baker checks also exercised the Canyon close-up, ski tour and unofficial layers, route previews and a simulated point beyond the outline. These were browser tests, not live GPS, all-resort coverage or on-snow tests.
+
 For 1.20.1 on December 28, 2026, an isolated Linux checkout passed `flutter analyze --no-pub`, **1,414 Flutter tests with 150 skipped and no failures**, and a separate synthetic same-install database carry check (two days, 480 points, breaks, pressure and altitude offset). Packages were resolved using the offline cache. The GitHub-hosted jobs were not needed for these results.
 
 A local Android release-mode test build produced version 12001 under `org.driftline.baker26`. The APK passed v2 signature verification, listed ARMv7, ARM64 and x86-64, and matched the bundled map assets and GPL file. This is a packaging check, not a public binary release. The paired project generator and its verifier passed for default and sample custom IDs. No Xcode compilation, signed iPhone launch, Watch pairing, real phone battery/GPS test or physical camera test is represented by these results.
 
 Earlier 1.19 and 1.20 previews had additional Android 11 emulator checks, including an in-place update. They are not the same signed product. Automated captures use synthetic positions. The real upstream GPS sample is not included. Server integration tests and opt-in screenshots can be skipped. Some historical tests use injected network clients to check parsing; they do not turn on hosted services in a normal install.
+
+## Safety regression checks · 1.20.2
+
+Run `flutter test test/terrain_safety_test.dart test/map_directions_test.dart`. On a stationary test device with networking off:
+
+1. Check a new install and an upgrade. A cold launch must show the notice before onboarding or home. A normal background and resume must not reset it. Check large text and landscape scrolling. Verify the separate Watch notice on a paired build.
+2. Open Baker in detailed 3D. Search Gunsight. Cancel, then reopen and acknowledge. Verify there is a repeatable warning on the card, no directions, no endpoint bearings and no **Navigate nearby**. Repeat for a local name with no coordinates and for a community line at a different mountain.
+3. Check Unofficial, Area pins, Community and Ski tours start off. Cancel before enabling, then enable and reset. Test the Canyon close-up, an out-of-outline preview, a dropped pin, the simple map and an ordinary lift. Do not ski a route to test the warnings.
 
 ## Reproduce
 

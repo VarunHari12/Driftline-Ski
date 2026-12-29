@@ -30,7 +30,11 @@ MountainRequest mountainRequest(
 }) {
   final ways = <MapWay>[];
   for (final w in land.ways) {
-    if (w.isArea || w.coords.length < 4) continue;
+    if (w.isArea || w.coords.length < 4 ||
+        land.region?.noGuideIds.contains(w.id) == true ||
+        land.region?.local.contains(w.name) == true) {
+      continue;
+    }
     if (land.region?.cacheKey == 'wa0' &&
         ['The Canyon', 'Gunners Bowl'].contains(w.name)) {
       continue;

@@ -263,6 +263,7 @@ Future<Map<String, dynamic>> mountainData(
 
   for (final item in extra) {
     item.addAll(alternate(item['id']));
+    if (r?.noGuideIds.contains(item['id']) == true) item['noGuide'] = true;
     if (contextIds.contains(item['id'])) {
       item.addAll({
         'kind': 'terrain',
@@ -368,6 +369,7 @@ Future<Map<String, dynamic>> mountainData(
         ZLibDecoder().convert(await asset('horizon.bin')),
       ),
     },
+    'localNames': r?.local ?? const <String>[],
     'refNotes': r?.refNotes ?? const <String, String>{},
     'refs': [
       for (final ref in r?.unmapped ?? const <String>[])
@@ -397,7 +399,7 @@ Future<Map<String, dynamic>> mountainData(
             if (r?.evidence['${w.id}'] case final String note) 'note': note,
             if (w is Piste) 'grade': w.difficulty?.name,
             if (w is Piste && w.unofficial) ...local(w.id),
-            if (r?.noGuideIds.contains(w.id) == true) 'noGuide': true,
+            if (r?.noGuideIds.contains(w.id) == true || w.referenceOnly) 'noGuide': true,
             if (w is Piste && w.contextOnly) ...{
               'kind': 'terrain',
               'noGuide': true,

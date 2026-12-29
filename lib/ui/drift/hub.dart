@@ -34,6 +34,7 @@ import '../../core/track_analysis.dart';
 import '../../services/drift_relief.dart';
 import '../../services/detail_pack.dart';
 import '../app_scope.dart';
+import '../terrain_safety.dart';
 import '../theme.dart' show DifficultyDot;
 import '../widgets.dart';
 import 'field.dart';
@@ -1079,13 +1080,15 @@ class _DriftHubState extends State<DriftHub>
                       : 'Trees may still be present • ESA 2021',
                   style: const TextStyle(color: ice),
                 ),
+              const Text(terrainReminder, style: TextStyle(color: sun)),
               const Text(
                 'Estimated ground slope, not a trail grade or avalanche assessment. No boundary or closure information.',
                 style: TextStyle(color: muted),
               ),
               const SizedBox(height: 12),
               OutlinedButton.icon(
-                onPressed: () {
+                onPressed: () async {
+                  if (!await reviewTerrain(ctx, 'Terrain sample') || !mounted || !ctx.mounted) return;
                   Navigator.pop(ctx);
                   mountain(a, hit);
                 },
@@ -1534,7 +1537,7 @@ class _DriftHubState extends State<DriftHub>
                         ),
                       ),
                     const Text(
-                      'Community map • may include out-of-bounds lines',
+                      'Unverified terrain · Stay with a partner. Know your exit. Check access and avalanche conditions.',
                       style: TextStyle(fontSize: 13, color: muted),
                     ),
                     if (rows.isEmpty && extra.isEmpty)
@@ -1571,7 +1574,9 @@ class _DriftHubState extends State<DriftHub>
                                 store();
                               },
                             ),
-                            onTap: () {
+                            onTap: () async {
+                              if (_needsReview(a, w) && !await reviewTerrain(ctx, w.name)) return;
+                              if (!mounted || !ctx.mounted) return;
                               setState(() {
                                 selectWay(a, w);
                               });
@@ -1946,8 +1951,9 @@ class _DriftHubState extends State<DriftHub>
                 Positioned(
                   left: 8,
                   bottom: a.region?.national == true ? 49 : 34,
-                  child: IgnorePointer(
-                    child: badge('Tap a run • Pinch & twist • Hold to pin'),
+                  child: GestureDetector(
+                    onTap: () => reviewTerrain(context, 'Terrain precautions'),
+                    child: badge('⚠ Unverified terrain · Partner, gear & exit'),
                   ),
                 ),
               if (target != null && choice == null)
@@ -1977,7 +1983,7 @@ class _DriftHubState extends State<DriftHub>
                           color: ice,
                         ),
                       ),
-                      subtitle: Text('${facts(a, choice!)}  ›'),
+                      subtitle: Text(_needsReview(a, choice!) ? 'Warning · Reference only · No directions  ›' : '${facts(a, choice!)}  ›'),
                       onTap: () => wayInfo(a, choice!),
                       trailing: IconButton(
                         icon: const Icon(Icons.close),

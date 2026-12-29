@@ -16,6 +16,7 @@ import '../data/settings.dart';
 import '../services/terrain_heights.dart';
 import '../services/tile_cache.dart';
 import 'app_scope.dart';
+import 'terrain_safety.dart';
 import 'map/camera.dart';
 import 'map/chrome.dart';
 import 'map/directions.dart';
@@ -299,10 +300,12 @@ class _SkiMapState extends State<SkiMap> with SingleTickerProviderStateMixin, Wi
   }
 
   /// A way picked elsewhere: its card, as if it had been tapped.
-  void _onShowWay() {
+  Future<void> _onShowWay() async {
     final way = widget.showWay?.value;
     if (way == null || !mounted) return;
     widget.showWay!.value = null;
+    if ((way.referenceOnly || way.isArea) && !await reviewTerrain(context, way.name)) return;
+    if (!mounted) return;
     setState(() => _tapped = way);
     _lookUpVertical(way);
   }
@@ -355,7 +358,7 @@ class _SkiMapState extends State<SkiMap> with SingleTickerProviderStateMixin, Wi
     super.dispose();
   }
 
-  void _onTap(TapPosition position, LatLng at) {
+  Future<void> _onTap(TapPosition position, LatLng at) async {
     final camera = widget.controller.camera;
     final where = position.relative;
     if (where != null && widget.onSegmentTap != null) {
@@ -375,8 +378,10 @@ class _SkiMapState extends State<SkiMap> with SingleTickerProviderStateMixin, Wi
       final reach = (22 * metresPerPixel).clamp(12.0, 150.0);
       // Unnamed ways too: what is under the finger is what the card is about.
       way = index.nearest(at.latitude, at.longitude, MapWayKind.lift, maxDistanceM: reach * 0.8, namedOnly: false) ??
-          index.nearest(at.latitude, at.longitude, MapWayKind.piste, maxDistanceM: reach, namedOnly: false);
+          index.nearest(at.latitude, at.longitude, MapWayKind.piste, maxDistanceM: reach, namedOnly: false, includeReferences: true);
     }
+    if (way != null && (way.referenceOnly || way.isArea) && !await reviewTerrain(context, way.name)) return;
+    if (!mounted) return;
     if (!identical(way, _tapped)) setState(() => _tapped = way);
     if (way != null) _lookUpVertical(way);
     widget.onMapTap?.call();
@@ -818,7 +823,9 @@ class _SkiMapState extends State<SkiMap> with SingleTickerProviderStateMixin, Wi
               stars: ratings.starsFor(way.name, lat, lon),
               onRate: (s) => ratings.rate(way.name, lat, lon, s),
             ),
-      footer: DirectionsScope.maybeOf(context) == null || destinationOf(way, index: app.pistes.index) == null
+      footer: way.referenceOnly || way.isArea
+          ? const Text(terrainReminder, style: TextStyle(color: AppColors.warning))
+          : DirectionsScope.maybeOf(context) == null || destinationOf(way, index: app.pistes.index) == null
           ? null
           : RouteHereAction(way: way, onStart: () => setState(() => _tapped = null)),
       onClose: () => setState(() => _tapped = null),

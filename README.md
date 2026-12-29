@@ -29,7 +29,7 @@ This is a free, open-source fork of [Fall Line](https://github.com/madmax755/fal
 2. **Compare terrain layers.** Pinch to zoom, twist to rotate and slide two fingers together to tilt. In **Layers**, switch between **Topo** for 10 m contours, **Slope** for estimated pitch and **Aspect** for the direction a face points. The angles come from a model, not the current snow surface.
 3. **Replay a recorded track.** GPS can drift or drop out. Bring a saved day back onto the map with **Mine**, or open **History → day → Replay in 3D** to follow a run from above or from a rider’s point of view.
 
-> **“Navigate nearby” does not mean there’s a way in.** It can stop on a different trail with a cliff or a closure between you and the label. Don’t follow the app’s directions to reach terrain or find an exit.
+> **These are references, not routes.** Version 1.20.2 warns at launch and again when you open a flagged feature. Unofficial lines, area pins, community traces and ski tours start hidden in detailed 3D. I removed “Navigate nearby” because a trail that looks close can be on the other side of a cliff. A missing warning does **not** mean the terrain is safe. [Read the limits and precautions](SAFETY.md).
 
 ## Beyond Baker
 
@@ -37,7 +37,7 @@ This is a free, open-source fork of [Fall Line](https://github.com/madmax755/fal
 
 ## Get it on your phone
 
-**1.20.1 · Experimental source beta.** [Read the safety limits](SAFETY.md) before building. The ZIP under **Code → Download ZIP** contains source code, not an installable iPhone or Android app. No App Store or Play listing is required. For the GitHub build routes, fork the repo and run a manual workflow in your own fork. Never put personal signing keys in GitHub.
+**1.20.2 · Experimental source beta.** [Read the safety limits](SAFETY.md) before building. The ZIP under **Code → Download ZIP** contains source code, not an installable iPhone or Android app. No App Store or Play listing is required. For the GitHub build routes, fork the repo and run a manual workflow in your own fork. Never put personal signing keys in GitHub.
 
 | Device | Start here | What you need |
 | --- | --- | --- |
@@ -70,6 +70,6 @@ Use Flutter 3.50.4 stable. The local database, Flutter app, platform bridges, ma
 
 ## License and origins
 
-Driftline is an independent modification of [Fall Line](https://github.com/madmax755/fall-line) by Max Kendall and contributors, not an official release by that project or any resort. This ski project is unaffiliated with Driftline Analytics. **Modified December 25–28, 2026 by Driftline contributors.** [Changes and original notice](UPSTREAM.md).
+Driftline is an independent modification of [Fall Line](https://github.com/madmax755/fall-line) by Max Kendall and contributors, not an official release by that project or any resort. This ski project is unaffiliated with Driftline Analytics. **Modified December 25–29, 2026 by Driftline contributors.** [Changes and original notice](UPSTREAM.md).
 
 The software is free to redistribute and modify under the **[GNU GPL version 3 only](LICENSE)**, without warranty. The adapted ski databases are provided under **[ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/)**, not GPL. Independent layers and packages have their own terms. Read [Notices](NOTICE.md) before republishing, especially binary builds.

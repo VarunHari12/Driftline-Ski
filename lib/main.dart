@@ -26,6 +26,7 @@ import 'ui/drift/hub.dart' show openMountainTab;
 import 'ui/onboarding/onboarding_gate.dart';
 import 'ui/settings_screen.dart';
 import 'ui/theme.dart';
+import 'ui/terrain_safety.dart';
 import 'ui/track_screen.dart';
 import 'ui/widgets.dart';
 
@@ -76,10 +77,12 @@ class _SkiTrackerAppState extends State<SkiTrackerApp> {
       // Above the navigator, so every screen and sheet finds the app.
       builder: (context, child) => FutureBuilder<App>(
         future: _init,
-        builder: (context, snap) => switch (snap.data) {
-          final app? => AppScope(app: app, child: child!),
-          null => child!,
-        },
+        builder: (context, snap) => LaunchSafetyGate(
+          child: switch (snap.data) {
+            final app? => AppScope(app: app, child: child!),
+            null => child!,
+          },
+        ),
       ),
       home: FutureBuilder<App>(
         future: _init,

@@ -184,6 +184,13 @@ void main() {
       expect(find.textContaining('from you'), findsOneWidget);
       await tester.tap(find.textContaining('Directions to here').first);
       await settle(tester);
+      expect(dirs.phase, DirectionsPhase.pinned);
+      expect(find.text('Carry rescue gear'), findsOneWidget);
+      final accept = find.text('I understand · View only');
+      await tester.ensureVisible(accept);
+      await settle(tester);
+      await tester.tap(accept);
+      await settle(tester);
       expect(dirs.problem, RouteProblem.noRoute);
       expect(find.text('No way there by piste and lift'), findsOneWidget);
       expect(find.byType(RouteLayer), findsNothing);

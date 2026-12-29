@@ -44,7 +44,7 @@ List<NamedPlace> namedPlaces(PisteIndex index, {MyPosition? me}) {
   final groups = <String, List<MapWay>>{};
   for (final w in index.ways) {
     final name = w.name.trim();
-    if (name.isEmpty || w.pointCount < 2) continue;
+    if (name.isEmpty || w.pointCount < 2 || w.referenceOnly) continue;
     (groups['${w.kind.index}:${name.toLowerCase()}'] ??= []).add(w);
   }
   final out = <NamedPlace>[];

@@ -5,7 +5,9 @@
 
 A field guide for a contributor or coding agent working from the **1.16 North American atlas**. The goal is a working, offline mountain, not a dot in a search list. Start at the repository root (the directory with `pubspec.yaml`). If this is the personal GitHub build wrapper, extract `Driftline.zip` into a separate working tree first. Do not run importers inside a production installation.
 
-> **Public edition 1.20.1.** Build offline packs only. The historical operating data and weather sections describe legacy code, not release requirements. Do not restore web services, collect provider responses, use personal-use-only data in the distributed atlas, or include tracks, guide art, protected tiles or reports. Verify redistribution terms before importing anything. Follow [CONTRIBUTING.md](CONTRIBUTING.md) and update [data notices](assets/baker/NOTICE.md) with each source and change. Preserve all assets needed by the offline build. Do not upload the atlas to a private workflow to publish a PR.
+> **Public edition 1.20.2.** Build offline packs only. The historical operating data and weather sections describe legacy code, not release requirements. Do not restore web services, collect provider responses, use personal-use-only data in the distributed atlas, or include tracks, guide art, protected tiles or reports. Verify redistribution terms before importing anything. Follow [CONTRIBUTING.md](CONTRIBUTING.md) and update [data notices](assets/baker/NOTICE.md) with each source and change. Preserve all assets needed by the offline build. Do not upload the atlas to a private workflow to publish a PR.
+
+Before publishing, check that local, unpatrolled, restricted and backcountry examples show a terrain warning on selection and cannot offer a route or a nearby entrance. Check both the detailed and simple maps. Use explicit roles, not just name matching. When adding `noGuideIds`, update the region-independent exclusions in `lib/core/map_way.dart` and run `flutter test test/terrain_safety_test.dart`. Do not go into terrain to test the app.
 
 ## Give this assignment to an agent
 
